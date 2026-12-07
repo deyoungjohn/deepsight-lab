@@ -132,3 +132,10 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Updated Token Explorer to 4 center-aligned tabs (`Top Tokens`, `OG Memes`, `Latest Memes`, `Top Traders`).
   - Ported the full unified expanding `GlassSearch` (budding layer droplets, inline ghost completion, layer filter chips, ranked keyboard-navigable results) across every search bar site-wide.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-07 — Session 14: Exact BeUI ThemeToggle, <=30d Latest Memes Recency Guard & Invertible Sort
+- **Code Shipped (`deepsight-theme-latest-sort-fix.bundle.zip` -> `refs/heads/fix/beui-theme-toggle-latest-memes-invert-sort`):**
+  - Replaced the buggy sliding theme switch with the exact `beui.dev/components/motion/theme-toggle` circular `ActionSwapIcon` (`animation="blur"`) button site-wide while keeping the rectangle View Transition intact.
+  - Enforced a strict `<= 720h` (30 days) recency ceiling on `Latest Memes` (`F-018`), reclassified all `>30d` curated memes to `og_meme`, and added `/onchain/networks/solana/new_pools` to live catalog enrichment.
+  - Made every option in the `Sort` `GlassSelect` menu invertible (`sortDir=desc|asc`) on re-click with live `↓`/`↑` direction indicators.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).

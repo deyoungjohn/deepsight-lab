@@ -116,3 +116,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** The sidebar scrolled with the page instead of staying docked, and the sidebar search bar stretched vertically to `220px`, pushing sidebar nav links out of view.
 - **Root Cause:** `overflow-x: hidden` on `html, body` creates a scroll container that breaks `position: sticky`, and `flex: 1 1 220px` inside a `flex-direction: column` container sets height basis to `220px`.
 - **Fix / Guardrail:** Use `overflow-x: clip` on `html, body` (never `overflow-x: hidden` when sticky sidebars exist) and keep `.lg-search-wrap` at `flex: 0 0 auto` by default, applying horizontal `flex: 1 1 260px` only inside horizontal filter rows.
+
+### F-018 (2026-12-07) — Data: >1-Year-Old Memes Leaked Into `Latest Memes` Tab
+- **Area:** Token Explorer (`src/memeExplorer.ts`)
+- **Symptom / Wrong Assumption:** Curated tokens like `BILLY` (2.5y), `MUMU` (2.7y), and `HARAMBE` (2.9y) appeared under the `Latest Memes` tab.
+- **Root Cause:** Older curated memes were tagged `category: "latest_meme"` without enforcing an `ageHours` ceiling.
+- **Fix / Guardrail:** Reclassified all `>30d` curated memes to `og_meme`, added `/onchain/networks/solana/new_pools` to live enrichment, enforced `t.ageHours <= 720` on `tab === "latest"`, and added a CI assertion in `tests/server.test.ts`.
