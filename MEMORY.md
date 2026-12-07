@@ -85,3 +85,10 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Added full-stack HTTP server + UI test suite (`tests/server.test.ts`).
 - **Verification:** `node --check public/app.js` + `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites, including stealth README guard).
 - **Next Action:** Start **Phase 4** — visually inspect the live app at `http://localhost:8787`, deploy publicly (Render/Railway/Fly.io), record the 2-minute demo video, and on **2026-12-14** remove `tests/stealth-guard.test.ts` and publish the full hackathon `README.md`.
+
+### 2026-12-07 — Session 8: Dual-Theme Solverr AppShell, Landing Pages & Rectangle Theme Toggle Shipped
+- **Code Shipped (`deepsight-appshell-ui.bundle.zip` -> PR `feat/phase3-appshell-and-landing`):**
+  - Implemented dual-theme design tokens from `UI/app-dark.webp` & `UI/app-light.webp` with `beui.dev` rectangle View Transition theme toggle (`public/theme.js`).
+  - Built Solverr-inspired floating-card AppShell (`22px` cards, collapsible `244px`/`74px` sidebar with cookie persistence, mobile drawer, live page/SPL-mint search, `animate-page-in` transitions).
+  - Shipped public routes (`/`, `/how-it-works`, `/docs`) and 5 in-app pages (`/app/overview`, `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`) with theme-aware 60fps Canvas graph (`public/graph-engine.js`).
+- **Verification:** `node --check` on all 3 JS modules + `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).

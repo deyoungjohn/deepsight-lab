@@ -51,3 +51,8 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
 - **Status:** Active (Expires 2026-12-14)
 - **Decision:** Scrubbed `deepsight/README.md` and `deepsight/package.json` description of CoinGecko, Long Tail Hackathon, Superteam, Bubblemaps, PumpSwap, Meteora, and lens strategy keywords to prevent GitHub-scanning bots/competitors from scraping the product plan before submission. Enforced via `tests/stealth-guard.test.ts` in CI.
 - **Pre-Deadline Action (Reminder set for 2026-12-14 09:00 AM):** Remove `tests/stealth-guard.test.ts` and publish the full judge-ready `README.md` with all CoinGecko `Analyst+` endpoint mappings, 3-lens walkthrough, and mandatory `Data by CoinGecko API` attribution 24 hours before the Dec 15 (23:59 UTC) deadline.
+
+## ADR-007: Dual-Theme AppShell (app-dark/app-light + Solverr + beui Rectangle VT)
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Decision:** Adopted `UI/app-dark.webp` and `UI/app-light.webp` color tokens (`#f59233` amber accent, obsidian dark / stone-alabaster light), Solverr's floating-card AppShell (`22px` rounded cards, collapsible sidebar, mobile drawer, `PageHeader` + `KpiCard` + `SectionCard`), and `beui.dev`'s rectangle View Transition theme toggle across 3 public routes (`/`, `/how-it-works`, `/docs`) and 5 in-app routes (`/app/overview`, `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`).
