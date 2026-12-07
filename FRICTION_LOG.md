@@ -50,3 +50,21 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** `apply-deepsight-bundles.sh` failed with `fatal: not a git repository` because `DEEPSIGHT_DIR` defaulted to `~/Projects/deepsight`, whereas the actual git checkout is nested at `~/Projects/deepsight-lab/deepsight`.
 - **Root Cause:** Initial path interpretation treated `deepsight` as a sibling of `deepsight-lab` instead of nested inside `deepsight-lab/` (matching the Voucha Cloud-Mode architecture).
 - **Fix / Guardrail:** Updated `DEEPSIGHT_DIR` default to `$HOME/Projects/deepsight-lab/deepsight` in both shipping scripts and restored `ensure_exclude "$LAB_DIR" "$(basename "$DEEPSIGHT_DIR")/"` so the nested repo stays invisible to `deepsight-lab` git status.
+
+### F-007 (2026-12-07) — Cloud-Mode: Unborn `main` Refused on Initial Bundle Fetch
+- **Area:** Cloud-Mode Tooling
+- **Symptom / Wrong Assumption:** `git fetch <bundle> refs/heads/main:refs/heads/main` failed on an empty repo with `fatal: refusing to fetch into branch 'refs/heads/main' checked out at ...`.
+- **Root Cause:** Git refuses to update a checked-out branch via refspec even when the branch is unborn.
+- **Fix / Guardrail:** For empty-repo bootstrap, use `git fetch <bundle> refs/heads/main && git reset --hard FETCH_HEAD`.
+
+### F-008 (2026-12-07) — API: Wrong Megafilter Query Parameter Names Flooded Run 1 with Rug Clones
+- **Area:** CoinGecko Onchain API (`megafilter`)
+- **Symptom / Wrong Assumption:** Phase 1 Run 1 passed `reserve_usd_min=25000&volume_24h_usd_min=100000`, yet CoinGecko returned 19 pools with `$0.000002` reserve created `<15h` ago (serial rug clones), causing Lens 1 and Lens 3 to fail.
+- **Root Cause:** CoinGecko's verified `megafilter` query parameters are `reserve_in_usd_min`, `h24_volume_usd_min`, and `pool_created_hour_min`. Unrecognized params were silently ignored.
+- **Fix / Guardrail:** Updated `src/coingecko.ts` to use exact verified params (`reserve_in_usd_min`, `h24_volume_usd_min`, `pool_created_hour_min`), enforced a `$25K` client-side reserve floor, and split pool harvesting into 3 targeted buckets (`mature_ghost`, `lp_active`, `wash_turnover`) with a 2-stage funnel.
+
+### F-009 (2026-12-07) — API: `top_holders` Defaults to 10 & `408` Timeouts on Trades
+- **Area:** CoinGecko Onchain API (`Lens 1` & `Lens 2`)
+- **Symptom / Wrong Assumption:** Run 1 returned only `10` holders per token and `GAYTES` failed `/trades` with `HTTP 408 Request timed out`.
+- **Root Cause:** `/top_holders` defaults to `holders=10` unless `holders=max` is explicitly passed; transient `408` timeouts weren't in the retry set.
+- **Fix / Guardrail:** Passed `holders=max&include_pnl_details=true` on `/top_holders`, `traders=max&include_address_label=true` on `/top_traders`, added dust-aware ghost detection (`<= 5%` remaining), and added `408`/5xx to `RETRYABLE_STATUS`.
