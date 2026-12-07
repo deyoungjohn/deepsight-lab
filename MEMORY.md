@@ -5,7 +5,7 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 3 — Interactive 3-Lens Bubble Map UI (Phase 2 Backend & Graph Engine COMPLETE on 2026-12-07)
+- **Active Phase:** Phase 4 — Hardening, Deployment, Demo Recording & Dec 14 README Unmasking (Phase 3 UI COMPLETE on 2026-12-07)
 - **Hackathon Deadline:** December 15, 2026 (23:59 UTC)
 - **Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`, default branch: `main`)
 - **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
@@ -77,3 +77,11 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - `src/cache.ts` (60s TTL + in-flight deduplication), `src/liveAnalyzer.ts` (`<= 32` call live budget + instant snapshot replay), `src/server.ts` (`/api/health`, `/api/specimens`, `/api/graph/specimen/:slug`, `/api/graph/live/:mint`).
   - Verified against all 3 real 4.4 MB frozen snapshots (`PUMP`, `ՍЅᎠТ`, `1WIN`) in `71.5ms` total (`7/7` tests passing, 0 errors).
 - **Next Action:** Start **Phase 3** — build the interactive 3-lens Bubblemaps-style D3-force canvas UI connected to `src/server.ts`.
+
+### 2026-12-07 — Session 7: Phase 3 Interactive 3-Lens Bubble Map UI Shipped
+- **Code Shipped (`deepsight-phase3.bundle.zip` -> PR `feat/phase3-interactive-bubble-map-ui`):**
+  - Built zero-build-bloat 60fps HiDPI HTML5 Canvas force-directed graph (`public/app.js`, `public/styles.css`, `public/index.html`) served directly by `src/server.ts` (`npm start` at `http://localhost:8787`).
+  - Features 3 toggleable lenses (Ghost & Shadow Cabal, Anomalous X-Ray with Organic/Anomalous split bar, LP Choreography with synchronized hourly timeline scrubber), CEX Dump-to-Depth Overhang panel, cluster filter cards, wallet deep-dive inspector with Solscan links, 3 one-click Golden Specimen buttons (`PUMP`, `ՍЅᎠТ`, `1WIN`), live SPL mint search, and persistent `Data by CoinGecko API` attribution.
+  - Added full-stack HTTP server + UI test suite (`tests/server.test.ts`).
+- **Verification:** `node --check public/app.js` + `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites, including stealth README guard).
+- **Next Action:** Start **Phase 4** — visually inspect the live app at `http://localhost:8787`, deploy publicly (Render/Railway/Fly.io), record the 2-minute demo video, and on **2026-12-14** remove `tests/stealth-guard.test.ts` and publish the full hackathon `README.md`.
