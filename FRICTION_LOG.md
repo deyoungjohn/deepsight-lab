@@ -74,3 +74,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** In Run 2, `PUMP` (84 LP events, `$1.08M` max remove), `1WIN` (100 LP events, `$28K` max remove), `ANSEM` (100 LP events), `MET` (100 LP events), and `CATE` (89 LP events) all scored `alignedSpikeCount: 0`.
 - **Root Cause:** `/tokens/{mint}/trades` returns the most recent 300–600 swaps (often only minutes/hours on active pools), whereas `/pools/{pool}/liquidity_events` spans days/weeks. Comparing timestamps across disjoint time windows produced zero overlap.
 - **Fix / Guardrail:** Added `getPoolTradesInRange()` using `/onchain/networks/solana/pools/{pool}/trades/range` for a `±30 minute` window around the largest LP `remove` event in Stage 2, and lowered the heavy-trade threshold to `$1,500`.
+
+### F-011 (2026-12-07) — API: `/trades/range` Rejects `.toISOString()` Milliseconds/Seconds
+- **Area:** CoinGecko Onchain API (`Lens 3` `/trades/range`)
+- **Symptom / Wrong Assumption:** Assumed CoinGecko's `/pools/{pool}/trades/range` accepts standard JS `Date.toISOString()` (`YYYY-MM-DDTHH:MM:SS.sssZ`). Run 3 returned `HTTP 400: Invalid from. must be a UNIX timestamp in seconds, or an ISO date/datetime (YYYY-MM-DD or YYYY-MM-DDTHH:MM)`.
+- **Root Cause:** CoinGecko's `/trades/range` parser only accepts integer UNIX seconds or truncated `YYYY-MM-DDTHH:MM` (without `:SS.sssZ`).
+- **Fix / Guardrail:** Switched `getPoolTradesInRange()` to pass `Math.floor(ms / 1000)` UNIX timestamps in seconds.
