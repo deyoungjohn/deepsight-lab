@@ -36,3 +36,12 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
 - **Date:** 2026-12-07
 - **Status:** Active
 - **Decision:** A single agent currently acts as Orchestrator and Builder until additional specialized agents are introduced. All governance files (`AGENTS.md`, `ORCHESTRATOR.md`, `MEMORY.md`, `FRICTION_LOG.md`) are still maintained strictly so future agents can onboard cleanly with zero context loss.
+
+## ADR-005: Phase 1 GO Gate Passed — Lock 3 Golden Specimens & Enter Phase 2
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Decision:** Official **GO** sign-off on Phase 1 (`deepsight` commit `c69d96e`). All three Golden Specimens cleared ADR-003 thresholds using live CoinGecko `Analyst+` Solana endpoints and are frozen in `deepsight/data/snapshots/`:
+  - **Specimen A (Ghost Cabal):** `PUMP` (`pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn`, PumpSwap) — `25` ghosts `>$25K`, `3` shadow-cabal pairs (21 shared tokens), `84` LP events (`2` aligned), `108.88x` CEX Dump-to-Depth ratio.
+  - **Specimen B (Wash Ring):** `ՍЅᎠТ` (`8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv`, Meteora DAMM v2) — `345` anomalous txs (`55.59%` of `$1.71B` volume), `8` repeat wallets (`5` overlapping top wallets), `2` transfer clusters + `1` shadow pair.
+  - **Specimen C (LP Choreography):** `1WIN` (`FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win`, Meteora DAMM v2) — `100` LP events (`3` aligned spikes, `$28K` max remove), `23` ghosts `>$25K`, `1` transfer cluster, `1,372x` CEX Dump-to-Depth ratio.
+- **Phase 2 Directive:** Build `src/graphBuilder.ts` (normalizing raw CoinGecko payloads into `DeepsightGraph` with `nodes`, `edges`, `timeline`, `overhang`) and a secure server-side API proxy (`src/server.ts`) with 60s TTL caching, in-flight deduplication, 30–35 call live scan budget, and instant `<100ms` snapshot replay for the 3 Golden Specimens. Validate `graphBuilder` directly against all 3 frozen 4.4MB real snapshots in CI tests.

@@ -5,7 +5,7 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 1 — Data Validation & Golden Specimen Discovery (Tooling shipped; ready for live Analyst API smoke test + specimen scan in WSL)
+- **Active Phase:** Phase 2 — Secure Proxy Backend & Graph-Clustering Engine (Phase 1 PASSED with GO verdict on 2026-12-07)
 - **Hackathon Deadline:** December 15, 2026 (23:59 UTC)
 - **Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`, default branch: `main`)
 - **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
@@ -58,3 +58,11 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - **Lens 3 (`Specimen C`) Root Cause:** Disjoint time windows between latest `/trades` and historical `/liquidity_events` (`F-010`).
 - **Fix Shipped (`deepsight-phase1-lp-range.bundle.zip` -> PR `feat/phase1-lp-range-correlation`):**
   - Stage 2 now calls `/pools/{pool}/trades/range` around the largest LP `remove` event for pools with `>= 20` LP events.
+
+### 2026-12-07 — Session 5: Phase 1 GO Verdict Locked (`c69d96e`)
+- **Gate Result:** `GO` (36 pools screened, 10 deep-probed, 432 API calls, `walletEndpointHealthy: true`).
+- **Frozen Specimens Committed to `deepsight` `main` (`c69d96e`, 4.4 MB total):**
+  - `data/snapshots/specimen-a-ghost-cabal.json` — **PUMP** (`25` ghosts >$25K, `3` shadow pairs, `84` LP events, `108.88x` CEX overhang)
+  - `data/snapshots/specimen-b-wash-ring.json` — **ՍЅᎠТ** (`345` anomalous txs / `55.59%` vol, `8` repeat wallets, `2` transfer clusters + `1` shadow pair)
+  - `data/snapshots/specimen-c-lp-choreography.json` — **1WIN** (`100` LP events, `3` aligned spikes, `23` ghosts >$25K, `1,372x` CEX overhang)
+- **Next Action:** Build Phase 2 (`src/graphBuilder.ts` + TTL-cached API proxy + snapshot replay + integration tests against all 3 frozen snapshots).
