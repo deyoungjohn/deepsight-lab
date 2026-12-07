@@ -150,8 +150,11 @@ if [ -n "$LAB_BUNDLE" ]; then
   BRANCH="${HEAD_REF#refs/heads/}"
   echo "[deepsight-lab] Bundle ref: $HEAD_REF (branch: $BRANCH)"
 
-  git fetch "$LAB_BUNDLE" "$HEAD_REF:refs/heads/$BRANCH" --force
-  if [ "$BRANCH" != "main" ]; then
+  if [ "$BRANCH" = "main" ]; then
+    git fetch "$LAB_BUNDLE" "$HEAD_REF"
+    git merge --ff-only FETCH_HEAD
+  else
+    git fetch "$LAB_BUNDLE" "$HEAD_REF:refs/heads/$BRANCH" --force
     git merge --no-edit "$BRANCH"
     git branch -d "$BRANCH" || true
   fi
