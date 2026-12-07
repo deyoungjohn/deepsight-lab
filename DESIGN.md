@@ -21,7 +21,7 @@ shadow_accent: "#a78bfa"
 - **Theme Transition:** Wired `beui.dev/components/motion/theme-toggle` rectangle variant (`clip-path: inset(100% 0 0 0)` -> `inset(0 0 0 0)` at `400ms ease-out`).
 - **Route Architecture:**
   - Public: `/`, `/how-it-works`, `/docs`
-  - In-App: `/app/overview`, `/app/tokens` (Meme Explorer), `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`
+  - In-App: `/app/overview`, `/app/tokens` (Token Explorer — primary discovery), `/app/bubble/<token-contract>` (dynamic per-token Bubble Explorer), `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`
 - **Brand Icon & Favicon:** `public/deepsight.svg` wrapped in the `#f59233` orange rounded-corner gradient box (`public/favicon.svg` `12 KB` for browser tab favicon; `.brand-mark` in UI).
 - **Interactive Component Standards:**
   - **Theme Switch:** `beui.dev` spring-driven sliding pill switch (`role="switch"`, Sun/Moon track + thumb) wired to the `rectangle` View Transition (never solid boxy sidebar buttons).

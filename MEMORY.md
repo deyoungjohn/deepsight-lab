@@ -115,3 +115,11 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Removed redundant `OG Meme` / `Latest` category badges from Meme Explorer token rows.
   - Fixed the `ss 1` tooltip-over-CTA z-index bug (`F-014`) by moving `.empty-lens-cta` to a compact top-center frosted banner at `z-index: 25` (above `.tooltip` at `z-index: 20`).
 - **Next Action:** Align on Bubble Explorer rebuild architecture (per-token dedicated explorer view + 3 distinct behavioral lens tabs), then enter Phase 4 deployment & demo recording.
+
+### 2026-12-07 — Session 12: Dynamic Per-Token `/app/bubble/<mint>` Rebuild & Expanded Token Explorer
+- **Code Shipped (`deepsight-token-bubble-explorer.bundle.zip` -> `refs/heads/feat/token-bubble-explorer-rebuild`):**
+  - Bundles both the unmerged Session 11 Liquid Glass + BeUI Pagination work and the new per-token Bubble Explorer rebuild on a properly named branch ref (`F-016`).
+  - Added dynamic `/app/bubble/<token-contract>` SPA routing in `src/server.ts` and rebuilt `renderTokenBubblePage(mint)` with breadcrumb back to Token Explorer, copyable contract pill, Solscan link, 4-stat telemetry bar, 3-lens `GlassTabs`, and `540px` canvas.
+  - Removed standalone `Bubble Explorer` from sidebar `MAIN_NAV`; discovery now starts in `Token Explorer` (`/app/tokens`).
+  - Expanded `src/memeExplorer.ts` beyond memes (Solana DeFi, DePIN, Gaming, Infra) with `isExcludedExplorerToken()` strictly blocking SOL/wSOL/LSTs and tokenized stock tokens (`xStocks`, `TSLAx`, `NVDAx`, etc.).
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).

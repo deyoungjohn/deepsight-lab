@@ -104,3 +104,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Shipped PR #8, PR #9, and `feat/liquidglass-beui-pagination` on `deepsight` without updating `MEMORY.md`, `ORCHESTRATOR.md`, `DESIGN.md`, and `FRICTION_LOG.md` in `deepsight-lab`.
 - **Root Cause:** Focused solely on `deepsight` code bundles during rapid UI iteration turns.
 - **Fix / Guardrail:** Always update `deepsight-lab` governance docs (`MEMORY.md`, `FRICTION_LOG.md`, and `ORCHESTRATOR.md`/`DESIGN.md` when architecture or design tokens change) and ship a companion `deepsight-lab-*.bundle.zip` on every milestone.
+
+### F-016 (2026-12-07) — Cloud-Mode: Creating Bundle with Bare `HEAD` Caused `git push` Rejection
+- **Area:** Cloud-Mode Shipping (`git bundle create`)
+- **Symptom / Wrong Assumption:** Running `git bundle create <file> origin/main..HEAD` stored ref `HEAD` instead of `refs/heads/<branch>`, causing `apply-deepsight-bundles.sh` to fail with `! [rejected] HEAD -> HEAD (stale info)`.
+- **Root Cause:** `git bundle create` records whatever ref name is passed as the range endpoint.
+- **Fix / Guardrail:** Always pass the explicit branch name (`origin/main..<branch-name>` or `origin/main..main` for lab) and verify with `git bundle list-heads` that it outputs `refs/heads/<branch>`, never bare `HEAD`.
