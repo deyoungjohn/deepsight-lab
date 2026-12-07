@@ -68,3 +68,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Run 1 returned only `10` holders per token and `GAYTES` failed `/trades` with `HTTP 408 Request timed out`.
 - **Root Cause:** `/top_holders` defaults to `holders=10` unless `holders=max` is explicitly passed; transient `408` timeouts weren't in the retry set.
 - **Fix / Guardrail:** Passed `holders=max&include_pnl_details=true` on `/top_holders`, `traders=max&include_address_label=true` on `/top_traders`, added dust-aware ghost detection (`<= 5%` remaining), and added `408`/5xx to `RETRYABLE_STATUS`.
+
+### F-010 (2026-12-07) — Lens 3: Recent `/trades` Window Missed Older LP Remove Spikes
+- **Area:** Discovery / Lens 3 (`LP Choreography`)
+- **Symptom / Wrong Assumption:** In Run 2, `PUMP` (84 LP events, `$1.08M` max remove), `1WIN` (100 LP events, `$28K` max remove), `ANSEM` (100 LP events), `MET` (100 LP events), and `CATE` (89 LP events) all scored `alignedSpikeCount: 0`.
+- **Root Cause:** `/tokens/{mint}/trades` returns the most recent 300–600 swaps (often only minutes/hours on active pools), whereas `/pools/{pool}/liquidity_events` spans days/weeks. Comparing timestamps across disjoint time windows produced zero overlap.
+- **Fix / Guardrail:** Added `getPoolTradesInRange()` using `/onchain/networks/solana/pools/{pool}/trades/range` for a `±30 minute` window around the largest LP `remove` event in Stage 2, and lowered the heavy-trade threshold to `$1,500`.

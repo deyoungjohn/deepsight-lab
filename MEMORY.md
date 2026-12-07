@@ -47,3 +47,14 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Upgrades Shipped (`deepsight-phase1-smart-search.bundle.zip` -> PR `feat/phase1-smart-search`):**
   - Fixed verified `megafilter` params (`reserve_in_usd_min`, `h24_volume_usd_min`, `pool_created_hour_min`), 3-bucket candidate harvest, `holders=max`, dust-aware ghost detection, 2-page LP event pagination, `408`/5xx retries, and a 2-stage funnel (36 pools screened cheaply in Stage 1 → top 10 finalists deep-probed in Stage 2).
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (4/4 tests).
+
+### 2026-12-07 — Session 4: Phase 1 Run 2 Results & Lens 3 Range Correlation Fix
+- **Run 2 Live Findings (36 pools screened, 10 deep-probed, 427 API calls):**
+  - **Lens 1 (`Specimen A`) PASSED:**
+    - `PUMP` (`pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn`): `25` ghosts `>$25K`, `3` shadow-cabal pairs (21 shared tokens), `84` LP events (`$1.08M` max remove), `dumpToDepthRatio: 107.34`.
+    - `CLAUDIA` (`2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM`): `21` ghosts `>$25K`, `1` transfer cluster (6 wallets), `57` anomalous txs, `dumpToDepthRatio: 79.18`.
+    - `1WIN` (`FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win`): `23` ghosts `>$25K`, `1` transfer cluster, `100` LP events, `dumpToDepthRatio: 1365.29`.
+  - **Lens 2 (`Specimen B`) PASSED:** `ՍЅᎠТ` (`8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv`) — `345` anomalous txs (`55.59%` vol), `8` repeat wallets.
+  - **Lens 3 (`Specimen C`) Root Cause:** Disjoint time windows between latest `/trades` and historical `/liquidity_events` (`F-010`).
+- **Fix Shipped (`deepsight-phase1-lp-range.bundle.zip` -> PR `feat/phase1-lp-range-correlation`):**
+  - Stage 2 now calls `/pools/{pool}/trades/range` around the largest LP `remove` event for pools with `>= 20` LP events.
