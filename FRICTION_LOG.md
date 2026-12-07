@@ -80,3 +80,27 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Assumed CoinGecko's `/pools/{pool}/trades/range` accepts standard JS `Date.toISOString()` (`YYYY-MM-DDTHH:MM:SS.sssZ`). Run 3 returned `HTTP 400: Invalid from. must be a UNIX timestamp in seconds, or an ISO date/datetime (YYYY-MM-DD or YYYY-MM-DDTHH:MM)`.
 - **Root Cause:** CoinGecko's `/trades/range` parser only accepts integer UNIX seconds or truncated `YYYY-MM-DDTHH:MM` (without `:SS.sssZ`).
 - **Fix / Guardrail:** Switched `getPoolTradesInRange()` to pass `Math.floor(ms / 1000)` UNIX timestamps in seconds.
+
+### F-012 (2026-12-07) — UI: Sidebar Toggle Re-Rendered Full DOM, Killing Collapse Animation
+- **Area:** UI (`public/app.js`)
+- **Symptom / Wrong Assumption:** Clicking the sidebar collapse button snapped instantaneously instead of smoothly sliding between `244px` and `72px`.
+- **Root Cause:** The click handler called `renderRoute()`, wiping `rootEl.innerHTML` and destroying the CSS `width` transition mid-frame.
+- **Fix / Guardrail:** Replaced full re-render with `toggleSidebarInPlace()`, mutating `.sidebar-card.collapsed` in place and calling `canvasCtrl.fitToView()` after `240ms`.
+
+### F-013 (2026-12-07) — Graph/UI: Spoofed 100B-Supply Token Showed "$73.97B" Shadow Cabal Holding
+- **Area:** Graph Engine (`src/graphBuilder.ts`) & Explorer UI
+- **Symptom / Wrong Assumption:** On Specimen B (`ՍЅᎠТ`), Cluster C1 displayed `Shadow Cabal · Holding $73.97B` despite the pool holding only `$477.54M` in liquidity.
+- **Root Cause:** `ՍЅᎠТ` minted 100B spoofed tokens pegged near `$0.86`, so CoinGecko's `top_holders.value` (`balance * spot_price`) reported `$86B` nominal paper FDV.
+- **Fix / Guardrail:** Added `isPaperFdvInflated` and `effectiveHoldingUsd` to `ClusterSummary` when `totalHoldingUsd > poolReserve * 2` on DEX-only pools, displaying supply % + pool-bounded FDV context instead of cash holding.
+
+### F-014 (2026-12-07) — UI: Canvas Hover Tooltip Rendered Over Empty-Lens CTA Card
+- **Area:** UI (`public/styles.css`)
+- **Symptom / Wrong Assumption:** On `PUMP` Lens 2 (0% anomalous flow), hovering bubbles behind the centered "Switch to ՍЅᎠТ Wash Ring" CTA rendered the node tooltip directly on top of the button.
+- **Root Cause:** `.tooltip` had `z-index: 20` while `.empty-lens-cta` had `z-index: 15` and sat dead-center over the graph.
+- **Fix / Guardrail:** Moved `.empty-lens-cta` to a compact frosted top-center banner with `z-index: 25` (above `.tooltip` at `z-index: 20`).
+
+### F-015 (2026-12-07) — Cloud-Mode: Lab Governance Docs Lagged Behind Code Bundles
+- **Area:** Cloud-Mode Discipline (`deepsight-lab`)
+- **Symptom / Wrong Assumption:** Shipped PR #8, PR #9, and `feat/liquidglass-beui-pagination` on `deepsight` without updating `MEMORY.md`, `ORCHESTRATOR.md`, `DESIGN.md`, and `FRICTION_LOG.md` in `deepsight-lab`.
+- **Root Cause:** Focused solely on `deepsight` code bundles during rapid UI iteration turns.
+- **Fix / Guardrail:** Always update `deepsight-lab` governance docs (`MEMORY.md`, `FRICTION_LOG.md`, and `ORCHESTRATOR.md`/`DESIGN.md` when architecture or design tokens change) and ship a companion `deepsight-lab-*.bundle.zip` on every milestone.

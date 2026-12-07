@@ -56,3 +56,11 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
 - **Date:** 2026-12-07
 - **Status:** Accepted
 - **Decision:** Adopted `UI/app-dark.webp` and `UI/app-light.webp` color tokens (`#f59233` amber accent, obsidian dark / stone-alabaster light), Solverr's floating-card AppShell (`22px` rounded cards, collapsible sidebar, mobile drawer, `PageHeader` + `KpiCard` + `SectionCard`), and `beui.dev`'s rectangle View Transition theme toggle across 3 public routes (`/`, `/how-it-works`, `/docs`) and 5 in-app routes (`/app/overview`, `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`).
+
+## ADR-008: Solana Mini Meme Explorer, Liquid Glass & BeUI Component System, and Paper-FDV Guard
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Decision:**
+  1. **Mini Meme Explorer (`/app/tokens` + Overview Quick-Scan Strip):** Provide a curated + live-enriched catalog of OG Solana tokens, latest Solana memes (filterable by Min MCap, Min Liquidity, Min Activity, Min Age), and Top Traders across `24H`, `7D`, `30D`, `90D`, `MTD`, and `YTD` windows with one-click on-demand scanning into Bubble Explorer. Keep all 3 Golden Specimens untouched.
+  2. **Ported Motion & Glass Components:** Standardize all tabs (`GlassTabs`), selects (`GlassSelect`), and search bars (`GlassSearch`) on `liquidglass.onemorethink.dev`, and standardize theme switching (spring pill switch + rectangle View Transition), FAQ (`BouncyAccordion`), and table pagination (`Pagination`, max **10 rows per table**) on `beui.dev`.
+  3. **User-Facing Copy & Data Honesty:** Never expose raw API booleans (`is_anomalous=true`, `depth=true`) or internal engineering metrics (`60s TTL`, `<=32 calls`, `<50ms`) in user-facing UI, and flag spoofed paper-FDV holdings (`isPaperFdvInflated`) whenever nominal cluster value exceeds `2x` pool reserve on DEX-only pools.

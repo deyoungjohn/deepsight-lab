@@ -8,7 +8,7 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Active Phase:** Phase 4 — Hardening, Deployment, Demo Recording & Dec 14 README Unmasking (Phase 3 UI COMPLETE on 2026-12-07)
 - **Hackathon Deadline:** December 15, 2026 (23:59 UTC)
 - **Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`, default branch: `main`)
-- **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
+- **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, `main` at `e89063f` + `ab70d7e` bundled)
 - **Downloads Folder (WSL):** `/mnt/c/users/dell/downloads`
 - **Active Agents:** 1 (Orchestrator + Builder)
 
@@ -92,3 +92,26 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Built Solverr-inspired floating-card AppShell (`22px` cards, collapsible `244px`/`74px` sidebar with cookie persistence, mobile drawer, live page/SPL-mint search, `animate-page-in` transitions).
   - Shipped public routes (`/`, `/how-it-works`, `/docs`) and 5 in-app pages (`/app/overview`, `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`) with theme-aware 60fps Canvas graph (`public/graph-engine.js`).
 - **Verification:** `node --check` on all 3 JS modules + `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-07 — Session 9: UI Polish — Smooth Sidebar, BouncyAccordion FAQ & Brand SVG (`4502f85`, PR #8)
+- **Code Shipped (`deepsight-ui-polish.bundle.zip` -> merged `4502f85`):**
+  - Fixed sidebar collapse/expand jitter by mutating `.sidebar-card.collapsed` in-place via `toggleSidebarInPlace()` instead of wiping `rootEl.innerHTML` (`F-012`).
+  - Wired `public/deepsight.svg` into the orange rounded-corner `.brand-mark` logo box.
+  - Ported `beui.dev` `BouncyAccordion` for the `/` FAQ section.
+  - Moved the lens callout banner above the canvas viewport, added `fitToView()` and radius-aware non-clipping bubble labels, and eliminated horizontal scrollbars.
+
+### 2026-12-07 — Session 10: Solana Mini Meme Explorer, BeUI Switch, Orange Favicon & FDV/Copy Fixes (`e89063f`, PR #9)
+- **Code Shipped (`deepsight-meme-explorer.bundle.zip` -> merged `e89063f`):**
+  - Built `src/memeExplorer.ts` + `/app/tokens` + `/api/explorer/tokens` + `/api/explorer/traders` and a 1-click **Quick-Scan Solana Memes** strip on `/app/overview` (BONK, WIF, PENGU, TRUMP, FARTCOIN, POPCAT, PNUT, MEW, etc.) across `24H`, `7D`, `30D`, `90D`, `MTD`, `YTD` windows with Min MCap / Liquidity / Activity / Age filters and live CoinGecko API enrichment. Golden Specimens remain untouched.
+  - Fixed the `$73.97B` Shadow Cabal holding distortion on `ՍЅᎠТ` (`F-013`) via `isPaperFdvInflated` + `effectiveHoldingUsd` on `ClusterSummary`.
+  - Replaced solid sidebar/navbar theme buttons with a BeUI spring-driven Light/Dark sliding pill switch (`role="switch"`).
+  - Generated lightweight `12 KB` `public/favicon.svg` wrapping `deepsight.svg` inside the orange rounded-corner box.
+  - Scrubbed all raw API booleans (`is_anomalous=true`, `include_anomalous=true`, `depth=true`) and internal cache/budget/latency metrics (`60s TTL`, `<=32 calls`, `<50ms`) from user-facing screens.
+
+### 2026-12-07 — Session 11: Liquid Glass Tabs/Select/Search, BeUI Pagination & CTA Tooltip Fix (`ab70d7e`)
+- **Code Shipped (`deepsight-liquidglass-pagination.bundle.zip` -> branch `feat/liquidglass-beui-pagination`):**
+  - Ported `GlassTabs`, `GlassSelect`, and `GlassSearch` (`public/liquid-glass.js`) from `liquidglass.onemorethink.dev` across all tab bars, select menus, and search bars site-wide (zero native `<select>` elements remaining).
+  - Ported `beui.dev/components/motion/pagination` (`public/beui-pagination.js`) and capped every table across the app at **10 rows per page** (`TABLE_PAGE_SIZE = 10`).
+  - Removed redundant `OG Meme` / `Latest` category badges from Meme Explorer token rows.
+  - Fixed the `ss 1` tooltip-over-CTA z-index bug (`F-014`) by moving `.empty-lens-cta` to a compact top-center frosted banner at `z-index: 25` (above `.tooltip` at `z-index: 20`).
+- **Next Action:** Align on Bubble Explorer rebuild architecture (per-token dedicated explorer view + 3 distinct behavioral lens tabs), then enter Phase 4 deployment & demo recording.

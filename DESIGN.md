@@ -21,4 +21,10 @@ shadow_accent: "#a78bfa"
 - **Theme Transition:** Wired `beui.dev/components/motion/theme-toggle` rectangle variant (`clip-path: inset(100% 0 0 0)` -> `inset(0 0 0 0)` at `400ms ease-out`).
 - **Route Architecture:**
   - Public: `/`, `/how-it-works`, `/docs`
-  - In-App: `/app/overview`, `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`
+  - In-App: `/app/overview`, `/app/tokens` (Meme Explorer), `/app/explorer`, `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`
+- **Brand Icon & Favicon:** `public/deepsight.svg` wrapped in the `#f59233` orange rounded-corner gradient box (`public/favicon.svg` `12 KB` for browser tab favicon; `.brand-mark` in UI).
+- **Interactive Component Standards:**
+  - **Theme Switch:** `beui.dev` spring-driven sliding pill switch (`role="switch"`, Sun/Moon track + thumb) wired to the `rectangle` View Transition (never solid boxy sidebar buttons).
+  - **Tabs, Select & Search:** Ported from `liquidglass.onemorethink.dev` (`public/liquid-glass.js`) — sliding frosted-glass lens tabs, frosted spring popover selects (zero native `<select>`), and frosted capsule search bars with clear controls site-wide.
+  - **Pagination & FAQ:** Ported from `beui.dev` (`public/beui-pagination.js` enforcing `<= 10` rows per table everywhere; `BouncyAccordion` on `/` FAQ).
+- **Copy Hygiene:** Zero raw API parameter booleans or internal cache/call-budget/latency strings in user-facing copy.
