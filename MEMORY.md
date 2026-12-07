@@ -146,3 +146,10 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Stopped drawing a lonely `$0.00` Pool Core circle when `nodes.length === 0` (`public/graph-engine.js`).
   - Added a compact `320px` centered Empty Telemetry Card (with Token Explorer & PUMP Specimen actions) and clean-flow notes so zero-flag / unindexed tokens never render dead `540px` blank voids.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-07 — Session 16: Graph Zero-Flag Rendering & Empty Pool Core Fix
+- **Code Shipped (`deepsight-graph-zero-flag-fix.bundle.zip` -> `refs/heads/fix/graph-zero-flag-rendering`):**
+  - Guarded `draw()` in `public/graph-engine.js` with `this.nodes.length > 0` so no stray `$0.00` Pool Core renders behind the Empty Telemetry Card.
+  - Stopped dimming clean organic tokens to `12%` in Lens 2 and `18%` in Lens 3 when `washActorCount === 0` or `lpEventCount === 0`.
+  - Checked `graph.metrics.lpEventCount === 0` in `public/app.js` so tokens with swap-only hourly buckets never render 48 empty black LP timeline slots.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
