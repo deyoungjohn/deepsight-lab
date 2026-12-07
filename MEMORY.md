@@ -139,3 +139,10 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Enforced a strict `<= 720h` (30 days) recency ceiling on `Latest Memes` (`F-018`), reclassified all `>30d` curated memes to `og_meme`, and added `/onchain/networks/solana/new_pools` to live catalog enrichment.
   - Made every option in the `Sort` `GlassSelect` menu invertible (`sortDir=desc|asc`) on re-click with live `↓`/`↑` direction indicators.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-07 — Session 15: Bubble Explorer Empty-Telemetry & Zero-Flag Polish
+- **Code Shipped (`deepsight-bubble-empty-state.bundle.zip` -> `refs/heads/fix/bubble-empty-states-and-lp-space`):**
+  - Eliminated the awkward empty `.timeline-bars` rectangle in LP Choreography when `timeline.length === 0`.
+  - Stopped drawing a lonely `$0.00` Pool Core circle when `nodes.length === 0` (`public/graph-engine.js`).
+  - Added a compact `320px` centered Empty Telemetry Card (with Token Explorer & PUMP Specimen actions) and clean-flow notes so zero-flag / unindexed tokens never render dead `540px` blank voids.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
