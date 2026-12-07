@@ -45,3 +45,9 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
   - **Specimen B (Wash Ring):** `ՍЅᎠТ` (`8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv`, Meteora DAMM v2) — `345` anomalous txs (`55.59%` of `$1.71B` volume), `8` repeat wallets (`5` overlapping top wallets), `2` transfer clusters + `1` shadow pair.
   - **Specimen C (LP Choreography):** `1WIN` (`FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win`, Meteora DAMM v2) — `100` LP events (`3` aligned spikes, `$28K` max remove), `23` ghosts `>$25K`, `1` transfer cluster, `1,372x` CEX Dump-to-Depth ratio.
 - **Phase 2 Directive:** Build `src/graphBuilder.ts` (normalizing raw CoinGecko payloads into `DeepsightGraph` with `nodes`, `edges`, `timeline`, `overhang`) and a secure server-side API proxy (`src/server.ts`) with 60s TTL caching, in-flight deduplication, 30–35 call live scan budget, and instant `<100ms` snapshot replay for the 3 Golden Specimens. Validate `graphBuilder` directly against all 3 frozen 4.4MB real snapshots in CI tests.
+
+## ADR-006: Public Repo Stealth README Guard & Dec 14 Pre-Deadline Unmasking
+- **Date:** 2026-12-07
+- **Status:** Active (Expires 2026-12-14)
+- **Decision:** Scrubbed `deepsight/README.md` and `deepsight/package.json` description of CoinGecko, Long Tail Hackathon, Superteam, Bubblemaps, PumpSwap, Meteora, and lens strategy keywords to prevent GitHub-scanning bots/competitors from scraping the product plan before submission. Enforced via `tests/stealth-guard.test.ts` in CI.
+- **Pre-Deadline Action (Reminder set for 2026-12-14 09:00 AM):** Remove `tests/stealth-guard.test.ts` and publish the full judge-ready `README.md` with all CoinGecko `Analyst+` endpoint mappings, 3-lens walkthrough, and mandatory `Data by CoinGecko API` attribution 24 hours before the Dec 15 (23:59 UTC) deadline.

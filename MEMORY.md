@@ -5,7 +5,7 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 2 — Secure Proxy Backend & Graph-Clustering Engine (Phase 1 PASSED with GO verdict on 2026-12-07)
+- **Active Phase:** Phase 3 — Interactive 3-Lens Bubble Map UI (Phase 2 Backend & Graph Engine COMPLETE on 2026-12-07)
 - **Hackathon Deadline:** December 15, 2026 (23:59 UTC)
 - **Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`, default branch: `main`)
 - **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
@@ -66,3 +66,14 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - `data/snapshots/specimen-b-wash-ring.json` — **ՍЅᎠТ** (`345` anomalous txs / `55.59%` vol, `8` repeat wallets, `2` transfer clusters + `1` shadow pair)
   - `data/snapshots/specimen-c-lp-choreography.json` — **1WIN** (`100` LP events, `3` aligned spikes, `23` ghosts >$25K, `1,372x` CEX overhang)
 - **Next Action:** Build Phase 2 (`src/graphBuilder.ts` + TTL-cached API proxy + snapshot replay + integration tests against all 3 frozen snapshots).
+
+### 2026-12-07 — Session 6: Stealth OpSec Guard & Phase 2 Complete
+- **Stealth OpSec Shipped:**
+  - Scrubbed `deepsight/README.md` and `package.json` description.
+  - Added `tests/stealth-guard.test.ts` to fail CI if forbidden hackathon/strategy keywords appear in `README.md`.
+  - Scheduled Google Tasks reminder for **2026-12-14 09:00 AM** to remove the stealth guard and publish the full hackathon README.
+- **Phase 2 Backend & Graph Engine Shipped (`deepsight-phase2.bundle.zip` -> PR `feat/phase2-graph-engine-and-proxy`):**
+  - `src/graphTypes.ts` + `src/graphBuilder.ts`: Normalized `DeepsightGraph` (`nodes`, `transfer`/`shadow_cabal`/`wash_loop` edges, connected-component `clusters`, 1-hour `timeline` buckets, CEX `overhang`).
+  - `src/cache.ts` (60s TTL + in-flight deduplication), `src/liveAnalyzer.ts` (`<= 32` call live budget + instant snapshot replay), `src/server.ts` (`/api/health`, `/api/specimens`, `/api/graph/specimen/:slug`, `/api/graph/live/:mint`).
+  - Verified against all 3 real 4.4 MB frozen snapshots (`PUMP`, `ՍЅᎠТ`, `1WIN`) in `71.5ms` total (`7/7` tests passing, 0 errors).
+- **Next Action:** Start **Phase 3** — build the interactive 3-lens Bubblemaps-style D3-force canvas UI connected to `src/server.ts`.
