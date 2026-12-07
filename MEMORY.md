@@ -123,3 +123,12 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Removed standalone `Bubble Explorer` from sidebar `MAIN_NAV`; discovery now starts in `Token Explorer` (`/app/tokens`).
   - Expanded `src/memeExplorer.ts` beyond memes (Solana DeFi, DePIN, Gaming, Infra) with `isExcludedExplorerToken()` strictly blocking SOL/wSOL/LSTs and tokenized stock tokens (`xStocks`, `TSLAx`, `NVDAx`, etc.).
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-07 — Session 13: Docked Sidebar, Orange Active Tabs, 4 Centered Explorer Tabs & Full GlassSearch
+- **Code Shipped (`deepsight-glass-search-sidebar-fix.bundle.zip` -> `refs/heads/fix/sidebar-dock-orange-tabs-glass-search`):**
+  - Fixed sticky sidebar docking by changing `overflow-x: hidden` to `overflow-x: clip` on `html, body` (`F-017`).
+  - Fixed `.lg-search-wrap` vertical stretch inside `.sidebar-card` (`flex: 0 0 auto` instead of `flex: 1 1 220px`).
+  - Styled active Liquid Glass tab lenses with Deepsight's `#f59233` orange gradient (`var(--accent-grad)`).
+  - Updated Token Explorer to 4 center-aligned tabs (`Top Tokens`, `OG Memes`, `Latest Memes`, `Top Traders`).
+  - Ported the full unified expanding `GlassSearch` (budding layer droplets, inline ghost completion, layer filter chips, ranked keyboard-navigable results) across every search bar site-wide.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).

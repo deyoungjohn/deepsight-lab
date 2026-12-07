@@ -110,3 +110,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Running `git bundle create <file> origin/main..HEAD` stored ref `HEAD` instead of `refs/heads/<branch>`, causing `apply-deepsight-bundles.sh` to fail with `! [rejected] HEAD -> HEAD (stale info)`.
 - **Root Cause:** `git bundle create` records whatever ref name is passed as the range endpoint.
 - **Fix / Guardrail:** Always pass the explicit branch name (`origin/main..<branch-name>` or `origin/main..main` for lab) and verify with `git bundle list-heads` that it outputs `refs/heads/<branch>`, never bare `HEAD`.
+
+### F-017 (2026-12-07) — CSS: `overflow-x: hidden` Disabled Sticky Sidebar & `flex: 1 1 220px` Stretched Sidebar Search
+- **Area:** UI (`public/styles.css`)
+- **Symptom / Wrong Assumption:** The sidebar scrolled with the page instead of staying docked, and the sidebar search bar stretched vertically to `220px`, pushing sidebar nav links out of view.
+- **Root Cause:** `overflow-x: hidden` on `html, body` creates a scroll container that breaks `position: sticky`, and `flex: 1 1 220px` inside a `flex-direction: column` container sets height basis to `220px`.
+- **Fix / Guardrail:** Use `overflow-x: clip` on `html, body` (never `overflow-x: hidden` when sticky sidebars exist) and keep `.lg-search-wrap` at `flex: 0 0 auto` by default, applying horizontal `flex: 1 1 260px` only inside horizontal filter rows.
