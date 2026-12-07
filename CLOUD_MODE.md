@@ -3,7 +3,7 @@
 Customized for **Deepsight** using the confirmed WSL paths:
 - **Windows Downloads:** `/mnt/c/users/dell/downloads`
 - **Lab Repo:** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`)
-- **Main Code Repo:** `~/Projects/deepsight` (`deyoungjohn/deepsight`)
+- **Main Code Repo:** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`)
 - **PR Worktrees:** `~/Projects/deepsight-lab/worktrees/` (git-excluded inside lab)
 - **Applied Bundle State:** `~/.deepsight-applied-bundles.tsv`
 

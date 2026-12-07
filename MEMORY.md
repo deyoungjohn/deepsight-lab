@@ -8,7 +8,7 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Active Phase:** Phase 1 — Data Validation & Golden Specimen Discovery (Tooling shipped; ready for live Analyst API smoke test + specimen scan in WSL)
 - **Hackathon Deadline:** December 15, 2026 (23:59 UTC)
 - **Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (`deyoungjohn/deepsight-lab`, default branch: `main`)
-- **Code Repo (`deepsight`):** `~/Projects/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
+- **Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (`deyoungjohn/deepsight`, bootstrapping `main` via `deepsight-phase1.bundle.zip`)
 - **Downloads Folder (WSL):** `/mnt/c/users/dell/downloads`
 - **Active Agents:** 1 (Orchestrator + Builder)
 
@@ -36,4 +36,4 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (4/4 tests, 0 vulnerabilities, 0 type errors).
 - **Next Action:**
   - Apply both bundles via `fetch-deepsight-bundles.sh && apply-deepsight-bundles.sh`.
-  - Run `npm install && npm run smoke` followed by `npm run discover -- --limit=20 --save-snapshots` with your CoinGecko Analyst API key in `~/Projects/deepsight/.env`, then share `data/phase1-report.md` to make the Go/Pivot/Kill call.
+  - Run `npm install && npm run smoke` followed by `npm run discover -- --limit=20 --save-snapshots` with your CoinGecko Analyst API key in `~/Projects/deepsight-lab/deepsight/.env`, then share `data/phase1-report.md` to make the Go/Pivot/Kill call.

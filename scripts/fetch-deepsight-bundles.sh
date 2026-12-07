@@ -3,7 +3,7 @@ set -euo pipefail
 
 DOWNLOADS_DIR="${DOWNLOADS_DIR:-/mnt/c/users/dell/downloads}"
 LAB_DIR="${LAB_DIR:-$HOME/Projects/deepsight-lab}"
-DEEPSIGHT_DIR="${DEEPSIGHT_DIR:-$HOME/Projects/deepsight}"
+DEEPSIGHT_DIR="${DEEPSIGHT_DIR:-$HOME/Projects/deepsight-lab/deepsight}"
 STATE_FILE="${STATE_FILE:-$HOME/.deepsight-applied-bundles.tsv}"
 
 LAB_BUNDLES="$LAB_DIR/bundles"
@@ -27,6 +27,7 @@ ensure_exclude() {
 # Keep bundles/ and worktrees/ invisible to git status
 ensure_exclude "$LAB_DIR" "bundles/"
 ensure_exclude "$LAB_DIR" "worktrees/"
+ensure_exclude "$LAB_DIR" "$(basename "$DEEPSIGHT_DIR")/"
 ensure_exclude "$DEEPSIGHT_DIR" "bundles/"
 
 hash_file() {

@@ -13,7 +13,7 @@ All work follows a strict two-repository split:
 - **Internal Lab Repo (`deepsight-lab`):** `~/Projects/deepsight-lab` (GitHub: `deyoungjohn/deepsight-lab`)
   - Houses `AGENTS.md`, `ORCHESTRATOR.md`, `MEMORY.md`, `FRICTION_LOG.md`, `deepsight_blueprint.md`, `CLOUD_MODE.md`, `handoffs/`, `prompts/`, and shipping `scripts/`.
   - Also hosts git-excluded `bundles/` and `worktrees/` directories.
-- **Public Code Repo (`deepsight`):** `~/Projects/deepsight` (GitHub: `deyoungjohn/deepsight`)
+- **Public Code Repo (`deepsight`):** `~/Projects/deepsight-lab/deepsight` (GitHub: `deyoungjohn/deepsight`)
   - Houses production application code, Phase 1 discovery scripts, tests, and `.github/workflows/ci.yml`.
   - **NEVER** commit internal lab docs, prompts, handoffs, or friction logs into `deepsight`.
 - **Windows Downloads Path (WSL):** `/mnt/c/users/dell/downloads`

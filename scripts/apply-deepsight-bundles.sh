@@ -2,7 +2,7 @@
 set -euo pipefail
 
 LAB_DIR="${LAB_DIR:-$HOME/Projects/deepsight-lab}"
-DEEPSIGHT_DIR="${DEEPSIGHT_DIR:-$HOME/Projects/deepsight}"
+DEEPSIGHT_DIR="${DEEPSIGHT_DIR:-$HOME/Projects/deepsight-lab/deepsight}"
 WORKTREE_ROOT="${WORKTREE_ROOT:-$LAB_DIR/worktrees}"
 STATE_FILE="${STATE_FILE:-$HOME/.deepsight-applied-bundles.tsv}"
 

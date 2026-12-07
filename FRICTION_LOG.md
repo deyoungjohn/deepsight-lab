@@ -44,3 +44,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Template `cloud_mode.md` nested `<project>/` inside `<project>-lab/`, adding `<project>/` to `lab/.git/info/exclude`.
 - **Root Cause:** User's actual WSL paths are sibling directories: `~/Projects/deepsight-lab` and `~/Projects/deepsight`.
 - **Fix / Guardrail:** Customized `fetch-deepsight-bundles.sh` and `apply-deepsight-bundles.sh` to use `LAB_DIR=$HOME/Projects/deepsight-lab` and `DEEPSIGHT_DIR=$HOME/Projects/deepsight`, keeping `WORKTREE_ROOT=$LAB_DIR/worktrees` inside the lab repo without adding a bogus `deepsight/` exclude entry to `deepsight-lab`.
+
+### F-006 (2026-12-07) — Cloud-Mode: Nested Code Repo Path (`~/Projects/deepsight-lab/deepsight`)
+- **Area:** Cloud-Mode Tooling
+- **Symptom / Wrong Assumption:** `apply-deepsight-bundles.sh` failed with `fatal: not a git repository` because `DEEPSIGHT_DIR` defaulted to `~/Projects/deepsight`, whereas the actual git checkout is nested at `~/Projects/deepsight-lab/deepsight`.
+- **Root Cause:** Initial path interpretation treated `deepsight` as a sibling of `deepsight-lab` instead of nested inside `deepsight-lab/` (matching the Voucha Cloud-Mode architecture).
+- **Fix / Guardrail:** Updated `DEEPSIGHT_DIR` default to `$HOME/Projects/deepsight-lab/deepsight` in both shipping scripts and restored `ensure_exclude "$LAB_DIR" "$(basename "$DEEPSIGHT_DIR")/"` so the nested repo stays invisible to `deepsight-lab` git status.
