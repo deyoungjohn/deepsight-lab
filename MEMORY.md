@@ -153,3 +153,9 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Stopped dimming clean organic tokens to `12%` in Lens 2 and `18%` in Lens 3 when `washActorCount === 0` or `lpEventCount === 0`.
   - Checked `graph.metrics.lpEventCount === 0` in `public/app.js` so tokens with swap-only hourly buckets never render 48 empty black LP timeline slots.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-08 — Session 18: Custom Page-Matched Loading Skeletons Across All Routes
+- **Code Shipped (`deepsight-page-skeletons.bundle.zip` -> `refs/heads/feat/custom-page-skeletons`):**
+  - Created `public/skeletons.js` + dual-theme shimmer & animated bubble-constellation CSS in `public/styles.css` (respecting `prefers-reduced-motion`).
+  - Replaced all bare loading placeholders across `/app/overview`, `/app/tokens` (10-row Token & Top Traders tables on initial load & tab/filter switches), dynamic `/app/bubble/<token-contract>` (animated pulsing bubble constellation + 4-stat strip + right forensics rail), `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`, and cold-boot `public/index.html`.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
