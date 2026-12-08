@@ -173,3 +173,8 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Updated `CoinGeckoStocksClient.getRwaSolanaWrappers()` to pass `tokens=true&tokenized_market_data=true` and parse `issuer_details.name` and `tokenized_market_data`.
   - Updated `src/smoke-stocks.ts` to filter out commodities/gold/treasuries first when locating multi-wrapper Solana equities.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
+
+### 2026-12-08 — Session 22: Zero-Copy-Paste `lightsail-ops.sh` CLI Wired to `ssh lightsail2`
+- **Lab Tooling Shipped (`deepsight-lab-lightsail-ops.bundle.zip` -> `refs/heads/feat/lightsail-ops-cli`):**
+  - Added `scripts/lightsail-ops.sh` targeting `ssh lightsail2` with flags: `--deploy --domain <domain>`, `--update`, `--status`, `--logs [N] [-f]`, `--backup`, `--restart`, `--smoke`, `--ssh`, and `--help`.
+  - Automatically syncs local `.env` securely (`chmod 600`), provisions Node 20 + Caddy HTTPS + `systemd`, persists config in `~/.deepsight-lightsail.conf`, and pulls remote backups into `~/Projects/deepsight-lab/backups/`.
