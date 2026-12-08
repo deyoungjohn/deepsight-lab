@@ -159,3 +159,11 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Created `public/skeletons.js` + dual-theme shimmer & animated bubble-constellation CSS in `public/styles.css` (respecting `prefers-reduced-motion`).
   - Replaced all bare loading placeholders across `/app/overview`, `/app/tokens` (10-row Token & Top Traders tables on initial load & tab/filter switches), dynamic `/app/bubble/<token-contract>` (animated pulsing bubble constellation + 4-stat strip + right forensics rail), `/app/wash-xray`, `/app/lp-monitor`, `/app/specimens`, and cold-boot `public/index.html`.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`8/8` tests across 4 suites).
+
+### 2026-12-08 — Session 19: Strategic Pivot to DeepSight Equities (EquiTape)
+- **Code Shipped (`deepsight-equities-pivot.bundle.zip` -> `refs/heads/feat/equities-pivot`):**
+  - Implemented `src/stockTypes.ts`, `src/coingeckoStocks.ts`, `src/smoke-stocks.ts` (`npm run smoke:stocks`), `src/stockScoring.ts`, `src/stockService.ts`, and `tests/stockScoring.test.ts`.
+  - Removed `src/memeExplorer.ts` and replaced meme routes with `/api/stocks/*`, `/actions.json`, `/api/actions/stock/:ticker`, `/app/stocks`, `/app/stocks/:ticker`, `/app/session-xray`, `/app/parity-radar`, `/app/wallet-audit`, and `/embed/stock/:ticker`.
+  - Rebuilt `public/app.js`, `public/skeletons.js`, `public/index.html`, and `public/styles.css` with Basis Heatmap, Ticker Consolidated Tape + Smart-Money Graph (with Copy Blink / Copy Embed), 24/7 Session X-Ray, Parity & Stock-Quoted DeFi Radar, and Phantom/Solflare Wallet Equity Audit.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests, 0 errors, stealth-guard passing).
+- **Next Action:** Run `npm run smoke:stocks` locally with your CoinGecko Analyst API key to verify live `/rwas/*`, `quote_token_preset=rwa_stock`, and `/wallets/{addr}/pnl?networks=solana` responses.

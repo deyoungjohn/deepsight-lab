@@ -69,3 +69,12 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
 - **Date:** 2026-12-07
 - **Status:** Accepted
 - **Decision:** Remove the standalone Bubble Explorer sidebar tab so discovery begins in **Token Explorer** (`/app/tokens`). Every token opens its own dynamically generated behavioral Bubble Explorer at `/app/bubble/<token-contract>` (instant snapshot replay for the 3 Golden Specimen mints; live on-demand scan for any other SPL mint). Expand Token Explorer beyond memes to Solana ecosystem/DeFi/DePIN/Gaming tokens while strictly excluding SOL/wSOL/LST derivatives and tokenized stock tokens via `isExcludedExplorerToken()`.
+
+## ADR-010: Strategic Pivot to DeepSight Equities — Solana Tokenized Stocks Microstructure Terminal
+- **Date:** 2026-12-08
+- **Status:** Accepted
+- **Decision:** Pivot `deepsight` from memecoin forensics to **DeepSight Equities (EquiTape)**, a focused Solana Tokenized Stocks Microstructure & Smart-Money Terminal powered by CoinGecko Analyst API (`/rwas/*`, `/wallets/{addr}/pnl?networks=solana`, all-DEX `/tokens/{mint}/pools`, `quote_token_preset=rwa_stock`, and Meteora/PumpSwap-guarded `/liquidity_events`). Remove `src/memeExplorer.ts` and meme routes so judges see one cohesive tokenized-equities product.
+- **3-Lens Equities Model:**
+  1. **Lens 1 (Ticker → Issuer → Smart-Money Graph):** Unifies competing Solana wrappers (`NVDAx`/`NVDAon`/`NVDAr`, `TSLAx`/`TSLAon`/`TSLAr`) and scores large prints (`>=$5K`) against Solana wallet realized PnL.
+  2. **Lens 2 (24/7 Session & Arb/Wash X-Ray):** DST-aware ET session bucketing (`US_RTH`, `US_AFTER_HOURS`, `ASIA_OVERNIGHT`, `EUROPE_PREMARKET`, `WEEKEND`) + anomalous flow share.
+  3. **Lens 3 (Cross-Issuer Parity, Multi-DEX Liquidity & Stock-Quoted DeFi Radar):** Live cross-issuer bps spreads, off-hours drift vs. 16:00 ET close, Raydium/Orca/Meteora liquidity tracking, and `quote_token_preset=rwa_stock` DeFi pools.
