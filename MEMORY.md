@@ -196,3 +196,10 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Added nested `market_chart` parsing + canonical RWA reference price fallback so `offHoursDriftBps` computes reliably.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
 
+### 2026-12-08 — Session 25: Stabilize Force-Graph Physics, Wrapper Labels & Dust-Pool Parity Guard (`F-023`)
+- **Code Shipped (`deepsight-graph-physics-fix.bundle.zip` -> `refs/heads/fix/graph-physics-labels-and-dust-pool-spread`):**
+  - Added alpha cooling, radius-aware edge spring lengths, velocity clamping, and radial hub/whale initial placement in `public/graph-engine.js` so dense smart-money graphs settle smoothly with zero jitter.
+  - Updated bubble inner labels and hover tooltips to display wrapper symbols (`MSTRX`, `MSTRON`, `MSTR`), smart-money PnL figures, and Equities roles (`Wrapper Pool`, `Smart Money`, `Profitable Trader`) instead of `"C1"` / `(ghost)`.
+  - Raised DEX parity pool reserve floor to `>= $25,000` with `0.85x–1.15x` outlier guard in `src/stockService.ts` so illiquid dust pools cannot trigger bogus spreads (like `3508 bps` on MSTR).
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
+
