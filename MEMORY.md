@@ -178,3 +178,21 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Lab Tooling Shipped (`deepsight-lab-lightsail-ops.bundle.zip` -> `refs/heads/feat/lightsail-ops-cli`):**
   - Added `scripts/lightsail-ops.sh` targeting `ssh lightsail2` with flags: `--deploy --domain <domain>`, `--update`, `--status`, `--logs [N] [-f]`, `--backup`, `--restart`, `--smoke`, `--ssh`, and `--help`.
   - Automatically syncs local `.env` securely (`chmod 600`), provisions Node 20 + Caddy HTTPS + `systemd`, persists config in `~/.deepsight-lightsail.conf`, and pulls remote backups into `~/Projects/deepsight-lab/backups/`.
+
+### 2026-12-08 — Session 23: Live Lightsail Deployment (`deepsight.incepture.dev`), Multi-Site Caddy Restore & Zero-Fake-Wallet Fix (`F-020`, `F-021`)
+- **Ops Recovery (`lightsail2`):** Restored `voucha.incepture.dev` (`next-server` on `127.0.0.1:41780`) in `/etc/caddy/Caddyfile` and isolated `deepsight.incepture.dev` (`node` on `127.0.0.1:8787`) into `/etc/caddy/sites-enabled/deepsight.caddy` via `import /etc/caddy/sites-enabled/*.caddy`.
+- **Code Shipped (`deepsight-no-fake-wallets.bundle.zip` -> PR #19 `20b0138`):**
+  - Removed all synthetic wallets (`Retail888111...`, `7xKq...`) and placeholder mints from `src/stockService.ts`.
+  - Replaced silent preview fallback with real verified Solana SPL mint fallback + live CoinGecko Onchain pipeline.
+  - Added regression assertions in `tests/server.test.ts` blocking synthetic addresses from API outputs (`12/12` tests passing).
+- **Live Endpoint Verification (`https://deepsight.incepture.dev` & `https://voucha.incepture.dev`):**
+  - All 13 SPA/static routes, `/api/health`, `/api/stocks/markets` (100 RWAs), `/api/stocks/heatmap` (10/10 live), `/api/stocks/NVDA` (4 wrappers, `$5.07M` reserves, 611 trades), `/api/stocks/MSTR` (3 wrappers, `$1.68M` reserves, 0 fake wallets), `/api/stocks/TSLA` (4 wrappers, `$3.68M` reserves), `/api/stocks/rwa-quoted-pools` (20 pools), `/actions.json`, `/api/actions/stock/NVDA` (`https://` icon), and `/api/stocks/wallet/{addr}/audit` returned **HTTP 200**.
+
+### 2026-12-08 — Session 24: Live Telemetry Tuning — Smart-Money Whales, True DEX Spreads & Off-Hours Drift (`F-022`)
+- **Code Shipped (`deepsight-live-telemetry-tuning.bundle.zip` -> `refs/heads/fix/live-smart-money-spread-and-drift` `5f136f3`):**
+  - Fixed reversed DEX pool pricing (`SOL / NVDAON`) in `src/coingeckoStocks.ts` via `base_token` vs. `quote_token` mint matching.
+  - Anchored each wrapper's price to its deepest live Solana DEX pool (`>=$10K` reserve, outlier-guarded) in `src/stockService.ts` to expose real onchain cross-issuer spreads in bps.
+  - Lowered swap PnL threshold to `$250`, expanded wallet PnL lookups to 10 (swaps + cross-wrapper shared wallets + top traders), and tuned conviction bias threshold to `$1,000` in `src/stockScoring.ts`.
+  - Added nested `market_chart` parsing + canonical RWA reference price fallback so `offHoursDriftBps` computes reliably.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
+

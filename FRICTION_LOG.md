@@ -134,3 +134,16 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Assumed `lightsail2` was a single-app server and piped `deploy/lightsail/Caddyfile` directly to `/etc/caddy/Caddyfile`.
 - **Root Cause:** Other web apps and servers already run behind `/etc/caddy/Caddyfile` on `lightsail2`.
 - **Fix / Guardrail:** Switched `--deploy` to write a drop-in file at `/etc/caddy/sites-enabled/deepsight.caddy`, back up `/etc/caddy/Caddyfile` with a timestamp, append a single `import /etc/caddy/sites-enabled/*.caddy` line only if absent, and automatically roll back on `caddy validate` failure.
+
+### F-021 (2026-12-08) — Data: Silent Preview Fallback Injected Synthetic `Retail888111...` Wallets Into Live MSTR Canvas
+- **Area:** Stock Microstructure Service (`src/stockService.ts`)
+- **Symptom / Wrong Assumption:** Opening `/app/stocks/MSTR` rendered a red wash-actor bubble (`Retail8881111111111111111111111111111111111`) linking to a non-existent Solscan account alongside hardcoded `$284.5K / $146.2K / $64.8K` smart-money bubbles.
+- **Root Cause:** When live `/rwas/{id}` returned `0` wrappers for a curated ticker (or API key wasn't loaded), `evaluateStock()` silently fell back to `buildPreviewEvaluation(curatedMatch)` which contained fabricated wallet and pool addresses.
+- **Fix / Guardrail:** Removed all synthetic wallets and placeholder mints from `src/stockService.ts`. Live mode now falls back strictly to real verified Solana SPL mints (e.g. `MSTRx`: `XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ`) and runs the live CoinGecko Onchain pipeline. Added a CI regression assertion in `tests/server.test.ts` blocking `Retail888` and `111111111111` from all API responses.
+
+### F-022 (2026-12-08) — Live CoinGecko RWA Data: Reversed Pool Pairs, Identical Oracle Prices, `$5K` PnL Cutoff & `market_chart` Fallback
+- **Area:** Live Telemetry (`src/coingeckoStocks.ts`, `src/stockService.ts`, `src/stockScoring.ts`)
+- **Symptom / Wrong Assumption:** Live `/api/stocks/NVDA` returned `smartMoneyWalletCount: 0` (despite `150` top traders & `611` trades), `maxSpreadBps: 0` (all 4 wrappers showed identical oracle price `$130.76`), `NVDAON`'s top pool reported `$226.50` (SOL's price on `SOL / NVDAON`), and `referenceCloseUsd: null`.
+- **Root Cause:** (1) `getTokenPoolsAllDexes()` always read `base_token_price_usd` even when the wrapper mint was the quote token; (2) `wrapper.priceUsd` kept CoinGecko's shared underlying oracle price instead of each wrapper's deepest live Solana DEX pool price; (3) `$5,000` single-swap threshold skipped active swaps (`$200–$350`) and ignored `topTraders`; (4) `/rwas/{id}/market_chart` returned empty/nested shapes with no fallback anchor.
+- **Fix / Guardrail:** Match `base_token` vs. `quote_token` mint in `getTokenPoolsAllDexes()`, anchor each wrapper's price to its deepest live DEX pool (`>=$10K` reserve with `0.5x–2x` outlier guard), seed up to 10 wallet PnL lookups from swaps `>=$250` + cross-wrapper shared wallets + top traders, and fall back to canonical underlying RWA reference price when `market_chart` is empty.
+

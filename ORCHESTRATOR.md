@@ -78,3 +78,11 @@ All strategic, architectural, scope, and go/no-go decisions made by the Orchestr
   1. **Lens 1 (Ticker → Issuer → Smart-Money Graph):** Unifies competing Solana wrappers (`NVDAx`/`NVDAon`/`NVDAr`, `TSLAx`/`TSLAon`/`TSLAr`) and scores large prints (`>=$5K`) against Solana wallet realized PnL.
   2. **Lens 2 (24/7 Session & Arb/Wash X-Ray):** DST-aware ET session bucketing (`US_RTH`, `US_AFTER_HOURS`, `ASIA_OVERNIGHT`, `EUROPE_PREMARKET`, `WEEKEND`) + anomalous flow share.
   3. **Lens 3 (Cross-Issuer Parity, Multi-DEX Liquidity & Stock-Quoted DeFi Radar):** Live cross-issuer bps spreads, off-hours drift vs. 16:00 ET close, Raydium/Orca/Meteora liquidity tracking, and `quote_token_preset=rwa_stock` DeFi pools.
+
+## ADR-011: AWS Lightsail Multi-Site Caddy Hosting & Strict Live-Only Telemetry Policy
+- **Date:** 2026-12-08
+- **Status:** Accepted
+- **Decision:**
+  1. **Production Hosting (`lightsail2`):** Run DeepSight Equities via `systemd` (`127.0.0.1:8787`) behind Caddy automatic Let's Encrypt HTTPS at `https://deepsight.incepture.dev`, isolated in `/etc/caddy/sites-enabled/deepsight.caddy` (imported by `/etc/caddy/Caddyfile` alongside `voucha.incepture.dev -> 127.0.0.1:41780`). Manage deploys/updates/backups exclusively via `scripts/lightsail-ops.sh`.
+  2. **Zero Synthetic Wallets Policy:** Never emit fabricated Solana addresses (`Retail888...`, `...111111111`) or mock bubbles in live or fallback responses. When `/rwas/{id}` misses a curated ticker, fall back strictly to verified Solana SPL mints and live CoinGecko Onchain endpoints, and anchor cross-issuer parity to deepest live DEX pools rather than identical oracle prices.
+
