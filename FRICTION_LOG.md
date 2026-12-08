@@ -122,3 +122,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** Curated tokens like `BILLY` (2.5y), `MUMU` (2.7y), and `HARAMBE` (2.9y) appeared under the `Latest Memes` tab.
 - **Root Cause:** Older curated memes were tagged `category: "latest_meme"` without enforcing an `ageHours` ceiling.
 - **Fix / Guardrail:** Reclassified all `>30d` curated memes to `og_meme`, added `/onchain/networks/solana/new_pools` to live enrichment, enforced `t.ageHours <= 720` on `tab === "latest"`, and added a CI assertion in `tests/server.test.ts`.
+
+### F-019 (2026-12-08) — API: `/rwas/{id}` Omits `tokens` Array Unless `tokens=true` Is Passed
+- **Area:** CoinGecko RWA API (`src/coingeckoStocks.ts`)
+- **Symptom / Wrong Assumption:** `npm run smoke:stocks` passed `/rwas/markets` (50 RWAs) but found `0` Solana SPL mints inside the top 15 `/rwas/{id}` responses.
+- **Root Cause:** CoinGecko's `/rwas/{id}` endpoint returns metadata only by default (`tokens=false`, `tokenized_market_data=false`), and nests issuer metadata under `tokens[].issuer_details.name` and market figures under `tokens[].tokenized_market_data`.
+- **Fix / Guardrail:** Always pass `{ tokens: true, tokenized_market_data: true }` on `/rwas/{id}` and parse `issuer_details.name` + `tokenized_market_data`.

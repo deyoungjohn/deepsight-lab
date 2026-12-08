@@ -167,3 +167,9 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Rebuilt `public/app.js`, `public/skeletons.js`, `public/index.html`, and `public/styles.css` with Basis Heatmap, Ticker Consolidated Tape + Smart-Money Graph (with Copy Blink / Copy Embed), 24/7 Session X-Ray, Parity & Stock-Quoted DeFi Radar, and Phantom/Solflare Wallet Equity Audit.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests, 0 errors, stealth-guard passing).
 - **Next Action:** Run `npm run smoke:stocks` locally with your CoinGecko Analyst API key to verify live `/rwas/*`, `quote_token_preset=rwa_stock`, and `/wallets/{addr}/pnl?networks=solana` responses.
+
+### 2026-12-08 — Session 20: Fix `/rwas/{id}` `tokens=true` Parameter & Smoke Test (`F-019`)
+- **Code Shipped (`deepsight-rwa-tokens-fix.bundle.zip` -> `refs/heads/fix/rwas-tokens-true-param`):**
+  - Updated `CoinGeckoStocksClient.getRwaSolanaWrappers()` to pass `tokens=true&tokenized_market_data=true` and parse `issuer_details.name` and `tokenized_market_data`.
+  - Updated `src/smoke-stocks.ts` to filter out commodities/gold/treasuries first when locating multi-wrapper Solana equities.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
