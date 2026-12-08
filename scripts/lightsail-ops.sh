@@ -206,8 +206,29 @@ sudo systemctl daemon-reload
 sudo systemctl enable deepsight
 sudo systemctl restart deepsight
 
-sudo sed "s|YOUR_DOMAIN|$DOMAIN|g" "$APP_DIR/deploy/lightsail/Caddyfile" | sudo tee /etc/caddy/Caddyfile >/dev/null
-sudo caddy validate --config /etc/caddy/Caddyfile
+# Multi-site safe Caddy setup: NEVER overwrite existing /etc/caddy/Caddyfile!
+sudo mkdir -p /etc/caddy/sites-enabled
+if [ -f /etc/caddy/Caddyfile ]; then
+  BACKUP_CADDY="/etc/caddy/Caddyfile.bak.$(date -u +%Y%m%d-%H%M%S)"
+  sudo cp /etc/caddy/Caddyfile "$BACKUP_CADDY"
+  echo "Backed up existing /etc/caddy/Caddyfile -> $BACKUP_CADDY"
+else
+  BACKUP_CADDY=""
+  sudo touch /etc/caddy/Caddyfile
+fi
+
+sudo sed "s|YOUR_DOMAIN|$DOMAIN|g" "$APP_DIR/deploy/lightsail/Caddyfile" | sudo tee /etc/caddy/sites-enabled/deepsight.caddy >/dev/null
+
+if ! sudo grep -qF "import /etc/caddy/sites-enabled/*.caddy" /etc/caddy/Caddyfile; then
+  printf '\n# DeepSight Equities drop-in site block\nimport /etc/caddy/sites-enabled/*.caddy\n' | sudo tee -a /etc/caddy/Caddyfile >/dev/null
+fi
+
+if ! sudo caddy validate --config /etc/caddy/Caddyfile; then
+  echo "ERROR: Caddy validation failed! Rolling back /etc/caddy/Caddyfile..." >&2
+  sudo rm -f /etc/caddy/sites-enabled/deepsight.caddy
+  [ -n "$BACKUP_CADDY" ] && sudo cp "$BACKUP_CADDY" /etc/caddy/Caddyfile
+  exit 1
+fi
 sudo systemctl enable caddy
 sudo systemctl reload caddy || sudo systemctl restart caddy
 REMOTE_SETUP

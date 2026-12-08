@@ -128,3 +128,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Symptom / Wrong Assumption:** `npm run smoke:stocks` passed `/rwas/markets` (50 RWAs) but found `0` Solana SPL mints inside the top 15 `/rwas/{id}` responses.
 - **Root Cause:** CoinGecko's `/rwas/{id}` endpoint returns metadata only by default (`tokens=false`, `tokenized_market_data=false`), and nests issuer metadata under `tokens[].issuer_details.name` and market figures under `tokens[].tokenized_market_data`.
 - **Fix / Guardrail:** Always pass `{ tokens: true, tokenized_market_data: true }` on `/rwas/{id}` and parse `issuer_details.name` + `tokenized_market_data`.
+
+### F-020 (2026-12-08) — Ops: `lightsail-ops.sh --deploy` Would Have Overwritten Multi-Site `/etc/caddy/Caddyfile`
+- **Area:** Deployment Tooling (`scripts/lightsail-ops.sh`)
+- **Symptom / Wrong Assumption:** Assumed `lightsail2` was a single-app server and piped `deploy/lightsail/Caddyfile` directly to `/etc/caddy/Caddyfile`.
+- **Root Cause:** Other web apps and servers already run behind `/etc/caddy/Caddyfile` on `lightsail2`.
+- **Fix / Guardrail:** Switched `--deploy` to write a drop-in file at `/etc/caddy/sites-enabled/deepsight.caddy`, back up `/etc/caddy/Caddyfile` with a timestamp, append a single `import /etc/caddy/sites-enabled/*.caddy` line only if absent, and automatically roll back on `caddy validate` failure.
