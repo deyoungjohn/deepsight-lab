@@ -203,3 +203,12 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Raised DEX parity pool reserve floor to `>= $25,000` with `0.85x–1.15x` outlier guard in `src/stockService.ts` so illiquid dust pools cannot trigger bogus spreads (like `3508 bps` on MSTR).
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
 
+### 2026-12-08 — Session 26: Retail UX Polish — Invertible Inspector, Zero-Shake Tabs, Full Skeletons & Clean Wallet Audit (`F-024`)
+- **Code Shipped (`deepsight-ux-polish-s26.bundle.zip` -> `refs/heads/fix/ux-polish-inspector-scrollbar-skeletons-wallet`):**
+  - Made bubble selection invertible (click selects, second click or canvas background deselects; drag does not toggle off).
+  - Eliminated horizontal tab-switch shake via `scrollbar-gutter: stable` on `html`.
+  - Bounded `DEX Liquidity Breakdown` inside a `310px` scrollable container grouping `<$1K` dust venues so the right rail stays flush with the bubble canvas.
+  - Simplified bubble readability for retail traders: removed noisy `"1 shared"` edge boxes, set `24px` minimum radius on wrapper hubs so every symbol renders cleanly, and added plain-English Node Inspector takeaways.
+  - Removed `↗` from all `Inspect` buttons, stretched all page skeletons to full viewport height (`min-height: calc(100vh - 140px)` + 8–9 rows), and removed the leftover `7xKqNVDA...1111` default wallet and auto-audit from `/app/wallet-audit`.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
+
