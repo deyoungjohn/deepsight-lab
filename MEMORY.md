@@ -230,4 +230,16 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Added a `GlassSearch` bar on `24/7 Equity Session X-Ray` for any Solana tokenized stock and refactored tab switching to update `#session-xray-body` in-place (plus `html { overflow-y: scroll; scrollbar-gutter: stable; }`) eliminating tab-switch shake.
   - Dimmed all search input placeholders (`opacity: 0.45`) across dark and light modes.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed **`16/16` tests across 5 suites**.
-
+### 2026-12-08 — Session 29: Full 100-Stock Live CoinGecko Audit & Bug Fixes (`F-027`)
+- **Live 100-RWA Audit (`https://deepsight.incepture.dev/api/stocks/markets`, `151.2s`):**
+  - Audited all **100 RWAs** returned by CoinGecko's RWA catalog.
+  - **69** had live Solana wrappers with clean parity spreads, **0** MEV router leaks, **0** synthetic wallet leaks, and **0** real `NaN`s (`MSFT` `"NaN"` substring was a false positive inside base58 txHash `3BbG93RMCpXYq6piNaNSVKa5...`).
+  - **3** RWAs had `0` Solana wrappers.
+  - **2 real bugs caught across the 100-stock universe:**
+    1. **28 `HTTP 404`s on long CoinGecko `rwaId`s (>24 chars):** `AGG`, `BAI`, `BLCR`, `BMNR`, `CORO`, `DYNF`, `EEM`, `EWY`, `FXI`, `IB01.L`, `IEFA`, `IEMG`, `IJH`, `INRO`, `INTW`, `ITOT`, `IWF`, `IWN`, `KORU`, `SGOV`, `SNXX`, `SOXL`, `SOXS`, `SQQQ`, `TLT`, `TSM` (`taiwan-semiconductor-manufacturing`), `TTWO` (`take-two-interactive-software`), `USFR`.
+    2. **`STRC` (`strategy-pp-variable`) `1100 bps` bogus spread:** caused by untradable `$0`-reserve wrappers (`STRCON`/`STRC` at `$90.51`) being compared against live `STRCX` (`$100.52`, `$214.8K` reserve / `$64.1K` 24h vol).
+- **Code Shipped (`deepsight-100-stock-audit-fixes.bundle.zip` -> `refs/heads/fix/long-rwa-ids-and-tradable-parity-spread`):**
+  - Raised stock route regex cap from `{1,24}` to `{1,80}` in `src/server.ts`.
+  - Updated `computeCrossIssuerParity()` in `src/stockScoring.ts` to compute `maxSpreadBps` across tradable Solana wrappers (`>= $5,000` DEX reserve) when present.
+  - Added Property 5 (`STRC` regression) in `tests/stockInvariants.test.ts` and 34-char `rwaId` route test in `tests/server.test.ts`.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed **`17/17` tests across 5 suites**.
