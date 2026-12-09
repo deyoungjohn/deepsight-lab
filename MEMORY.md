@@ -212,3 +212,12 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Removed `↗` from all `Inspect` buttons, stretched all page skeletons to full viewport height (`min-height: calc(100vh - 140px)` + 8–9 rows), and removed the leftover `7xKqNVDA...1111` default wallet and auto-audit from `/app/wallet-audit`.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
 
+### 2026-12-08 — Session 27: Zero-Dep Onchain SNS `.sol` Resolver, DEX Pagination (7/Page), 10 X-Ray Stocks & META `800 bps` Fix (`F-025`)
+- **Code Shipped (`deepsight-sns-dex-pagination-meta-fix.bundle.zip` -> `refs/heads/feat/sns-sol-resolver-dex-pagination-and-meta-fix`):**
+  - Added `src/snsResolver.ts` — pure Node.js zero-dependency onchain SNS (`.sol` / `.sns`) resolver using BigInt Ed25519 PDA derivation + Solana Mainnet JSON-RPC `getAccountInfo` (live-verified on `toly.sol` and `bonfida.sol`), wired into `GET /api/sns/resolve/:domain`, `GET /api/stocks/wallet/:addressOrDomain/audit`, Wallet Equity Audit, and global sidebar search.
+  - Replaced internal scrolling on `DEX Liquidity Breakdown` with `BeUI Pagination` capped at **7 venues per page**.
+  - Fixed `.canvas-header-bar` (`flex-wrap: nowrap`) and shortened the Lens 1 subtitle so `Fit View` and `Pause` stay pinned top-right.
+  - Expanded `24/7 Session X-Ray` ticker tabs from 7 to all 10 curated Solana equities (`NVDA`, `TSLA`, `AAPL`, `SPY`, `QQQ`, `COIN`, `MSTR`, `MSFT`, `META`, `GOOGL`).
+  - Fixed META's bogus `800 bps` spread in `src/stockService.ts` by requiring `volume24hUsd >= $1,000` and sorting by 24h volume so dead `$0`-volume pools cannot skew cross-issuer parity.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
+

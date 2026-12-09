@@ -159,3 +159,9 @@ Log every wrong assumption, API quirk, schema mismatch, tooling bug, and its ver
 - **Root Cause:** Missing `scrollbar-gutter: stable`, one-way selection in `bindEvents()`, unbounded DEX breakdown list, noisy edge labels, short 4-row skeleton templates, and leftover preview default address in `renderWalletAuditPage()`.
 - **Fix / Guardrail:** Added `scrollbar-gutter: stable` on `html`, drag-aware toggle selection on bubbles + background click clear, bounded scrollable DEX breakdown grouping `<$1K` dust venues, removed `"1 shared"` edge clutter, added plain-English Node Inspector takeaways + `24px` min wrapper radius, removed `↗` from `Inspect` buttons, stretched skeletons to full viewport height, and cleared the Wallet Audit default to an inviting empty state.
 
+### F-025 (2026-12-08) — Data/UX: Dead `$0`-Volume Pool Triggered Bogus `800 bps` Spread on META & Long Subtitle Wrapped Canvas Header Buttons
+- **Area:** Parity Pricing (`src/stockService.ts`) & Canvas Header (`public/styles.css`, `public/app.js`)
+- **Symptom / Wrong Assumption:** `META [Backpack Securities]` reported `$708.44` (`+800 bps` spread) even though its active `$914K` Orca `META / USDC` pool (`$416K` 24h volume) traded at `$656.42` (`+28 bps` vs `METAx`). Additionally, a longer Lens 1 subtitle wrapped `Fit View` / `Pause` onto a second row.
+- **Root Cause:** (1) `validPools` sorted only by `reserveUsd` without requiring `volume24hUsd >= 1_000`, picking a dead `$0`-volume CLMM pool with stale tick pricing; (2) `.canvas-header-bar` had `flex-wrap: wrap` without `flex: 1; min-width: 0` on `.canvas-header-meta`.
+- **Fix / Guardrail:** Require `volume24hUsd >= 1_000` (and sort by `volume24hUsd` desc) for live DEX parity pricing, set `.canvas-header-bar` to `flex-wrap: nowrap` with `flex-shrink: 0` on `.canvas-actions`, and keep lens subtitles concise.
+
