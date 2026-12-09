@@ -286,3 +286,18 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
     - Wired CoinGecko Analyst+ `/onchain/wallets/{address}/pnl` (`token_stats[]`), `/onchain/networks/solana/wallets/{address}/trades`, and `/onchain/wallets/{address}/balances` into a 2026 weekly equity PnL curve + notable big-buy callouts (plus a clearly labeled `Watch Sample Demo` mode for wallets without 2026 stock trades).
     - Built a zero-dependency 720×900 60fps FOMO-style Canvas video engine with glowing weekly PnL line, floating right-axis value badge, smooth pop-up stock buy callouts that rise from the line and fade to opacity 0, live ticking PnL readout, final 3-column summary reveal (`Current Stock Worth`, `Started Buying`, `Trades · Win Rate`), and native browser `MediaRecorder` video export (`.mp4`/`.webm`) + final-frame PNG export.
 - **Verification:** `node --check` on `public/share-card.js`, `public/wrapped-video.js`, `public/solana-wallet-adapter.js`, `public/app.js` + `npm run clean && npm run build && npm run typecheck && npm test` passed **`18/18` tests across 5 suites**.
+
+### Session 37 (2026-12-09) — 9:16 Wrapped Video v2, Looping FOMO Audio, 5-Step Pipeline Loader & Zero-Refetch Tab Cache
+- **Zero-Refetch SPA Tab Caching (`public/app.js`):** Added in-memory page caches (`quotedPoolsCache`, `walletAuditCache`, `wrappedCache`, `lastWrappedKey`) alongside existing heatmap/session/parity caches and bypassed loading skeletons when cached data is present, so switching between sidebar tabs makes zero redundant CoinGecko API calls until a full page reload.
+- **9:16 Wrapped Video Upgrades (`public/wrapped-video.js`, `public/styles.css`):**
+  - Switched video canvas to true **9:16** (`720×1280`).
+  - Rendered **alternating green (`#22c58b`) / red (`#f0565c`)** line segments dynamically per up/down move.
+  - Embedded the **DeepSight owl logo (`/deepsight.svg`)** inside a crisp `#111318` rounded badge in the amber footer bar.
+  - Displayed **video generation date** (`Dec 9, 2026`) at top right.
+  - Removed the `deepsight.incepture.dev` web URL from the video footer, leaving only **`Data by CoinGecko API`**.
+  - Auto-recorded video + audio via `MediaRecorder` on **first playback**, making **Download Video** instant with zero re-render.
+  - Added **Share to X** button (native Web Share API file sharing where supported; instant video download + pre-filled X composer intent fallback on desktop) and **Sound / Muted** toggle.
+- **Extracted Looping FOMO Audio (`public/wrapped-audio.mp3`, `src/server.ts`):** Extracted 48kHz stereo 128kbps MP3 audio track (`169 KB`, `10.75s`) from the user's FOMO reference MP4 via `ffmpeg`, registered `.mp3` (`audio/mpeg`) in `src/server.ts`, and routed looping Web Audio playback (`source.loop = true`) to both speakers and `MediaStreamDestination` for muxed video recording.
+- **5-Step Connected Pipeline Loader (`public/app.js`, `public/styles.css`):** Built connected step nodes (`1..5`: Fetching Wallet → Scanning Trades → Triangulating → Parsing Curve → Piecing Video) with animated connecting lines — horizontal left-to-right on desktop and vertical top-to-bottom on mobile (`@media (max-width: 768px)`).
+- **Visual & Test Verification:** Visually inspected rendered desktop horizontal loader (`1440px`), mobile vertical loader (`390px`), and 9:16 video canvas (`720×1280`) in headless Chrome; `npm run clean && npm run build && npm run typecheck && npm test` passed 18/18 tests.
+- **Bundle:** `deepsight` branch `feat/wrapped-v2-9x16-audio-pipeline-and-page-cache` (`e5f32a5`).
