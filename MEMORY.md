@@ -221,3 +221,13 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - Fixed META's bogus `800 bps` spread in `src/stockService.ts` by requiring `volume24hUsd >= $1,000` and sorting by 24h volume so dead `$0`-volume pools cannot skew cross-issuer parity.
 - **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed (`12/12` tests).
 
+### 2026-12-08 — Session 28: Property-Based Invariant Suite, MEV Router Filter, Scoped Canvas Deselect & X-Ray Search Bar (`F-026`)
+- **Live 10-Stock Audit (`deepsight.incepture.dev/api/stocks/heatmap`):** Verified all 10 live spreads are clean (`12–101 bps`; META fixed from `800 bps` to `17 bps`), and caught `MfDuWeqS...` (`$3.07B` MEV/arb router) + `GCvHhEUY...` (`$344M` bot) polluting Lens 1 smart-money bubbles.
+- **Code Shipped (`deepsight-pbt-canvas-xray-router-fix.bundle.zip` -> `refs/heads/fix/invariants-pbt-canvas-click-xray-search-and-router-filter`):**
+  - Added deterministic 400-trial property-based test suite (`tests/stockInvariants.test.ts`) verifying `selectBestLivePool()`, multi-wrapper parity bounds, MEV/router & synthetic wallet exclusion, and DST session/Lens 2 percentage invariants.
+  - Filtered out MEV/router/vault accounts (`MfDuWeqS...` and `>$250M` realized PnL distortions) in `src/stockService.ts`.
+  - Fixed Node Inspector Solscan link clickability in `public/graph-engine.js` by scoping deselect strictly to clicks starting inside the canvas (`_pointerDownInCanvas`).
+  - Added a `GlassSearch` bar on `24/7 Equity Session X-Ray` for any Solana tokenized stock and refactored tab switching to update `#session-xray-body` in-place (plus `html { overflow-y: scroll; scrollbar-gutter: stable; }`) eliminating tab-switch shake.
+  - Dimmed all search input placeholders (`opacity: 0.45`) across dark and light modes.
+- **Verification:** `npm run clean && npm run build && npm run typecheck && npm test` passed **`16/16` tests across 5 suites**.
+
