@@ -318,3 +318,21 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
 - **Mobile Per-Stock Canvas & Wallet Isolation (`public/app.js`, `public/styles.css`):** Contained `.explorer-toolbar`, `.explorer-grid`, `.canvas-card`, and `.bubble-canvas-viewport` cleanly within `100%` width on mobile with 50/50 `Fit View` / `Pause` buttons; separated `appState.wrappedWallet` from `appState.auditWallet` so entering a wallet in 2026 Wrapped never carries over or triggers a fetch on Wallet Equity Audit.
 - **Verification:** Visually verified all mobile views (`390×844`) in headless Chrome with `0px` horizontal overflow; `npm run clean && npm run build && npm run typecheck && npm test` passed `18/18` tests.
 - **Bundle:** `deepsight` branch `fix/mobile-beui-overflow-tabs-chevron-tables-and-fixes`.
+
+### 2026-12-09 — Session 40: Full Security Audit Remediation (All 9 Findings Fixed)
+- **Code Shipped (`deepsight-security-audit-remediation.bundle.zip` -> branch `fix/security-audit-remediation`, commit `2da3de6`):**
+  - **HIGH-1 (URL Crash DoS):** Wrapped `new URL(req.url ?? "/", "http://deepsight.internal")` inside `try/catch` in `src/server.ts` returning HTTP `400` so untrusted `Host` headers or malformed paths cannot trigger unhandled rejections.
+  - **HIGH-2 (Paid-API Fan-Out, Rate Limiting, Bounded Caches & Fetch Timeouts):**
+    - Added `parseTickersParam()` capping/deduplicating `tickers` to `15` valid entries (`^[A-Za-z0-9._-]{1,32}$`) on `/api/stocks/heatmap` and `/api/stocks/wallet/:addr/audit`.
+    - Added zero-dependency `SlidingWindowRateLimiter` (`60 req/min` on `/api/*`, `15 req/min` on `/api/graph/live/*`, `/wrapped`, and `/audit`, returning HTTP `429` with `Retry-After`).
+    - Bounded `TtlCache` (`src/cache.ts`) and `reserveBaseline` (`src/stockService.ts`) to `500` max entries with LRU + expired-entry eviction.
+    - Added `AbortSignal.timeout(10_000)` to all outbound `fetch()` calls in `src/coingecko.ts`, `src/coingeckoStocks.ts`, and `src/snsResolver.ts`.
+  - **HIGH-3 (Client XSS Elimination):** Exported `escapeHtml` from `public/liquid-glass.js`, added `safeHttpUrl()` in `public/app.js`, escaped all dynamic `innerHTML` sinks across `public/app.js` and `public/graph-engine.js`, and externalized the inline theme script in `public/index.html` to `public/theme-init.js`.
+  - **MEDIUM-1 (Solana Blink Cache/Host Poisoning):** Pinned `PUBLIC_ORIGIN` (`https://deepsight.incepture.dev`, configurable via env) on `/api/actions/stock/:ticker`.
+  - **MEDIUM-2 (Same-Origin Path Traversal):** Added `safePathSegment()` across all 10 path-parameter interpolations in `src/coingecko.ts`.
+  - **MEDIUM-3 (Wildcard CORS Restriction):** Restricted CORS to `ALLOWED_ORIGINS` allowlist on internal APIs while preserving `Access-Control-Allow-Origin: *` strictly on Solana Blink routes (`/actions.json`, `/api/actions/stock/*`).
+  - **LOW-1 (Security Headers & Embed Compatibility):** Added `Strict-Transport-Security`, `Permissions-Policy`, and route-aware `Content-Security-Policy` (`media-src 'self' blob:`, `connect-src 'self' blob:`, `frame-ancestors 'self'` globally, `frame-ancestors https:` on `/embed/stock/*`) in `deploy/lightsail/Caddyfile` (removing conflicting `X-Frame-Options: SAMEORIGIN`).
+  - **LOW-2 (Static Symlink Hardening & Error Sanitization):** Hardened `tryServeStatic` with `fs.realpathSync` + trailing `path.sep` and sanitized top-level API catch responses (logging full error server-side only).
+  - **INFO-1 (Loopback Default & Deploy Prune):** Defaulted `HOST` to `127.0.0.1` in `src/server.ts` and added `npm prune --omit=dev` after `npm test` in `deploy/lightsail/deploy.sh`.
+- **Verification:** Added `tests/security.test.ts` (9 new tests); `npm run clean && npm run build && npm run typecheck && npm test` passed (`27/27` tests across 6 suites, 0 errors); `node --check` passed on all modified `public/*.js`.
+- **Production Note:** After running `lightsail-ops.sh --update`, mirror the updated `deploy/lightsail/Caddyfile` security headers into `/etc/caddy/sites-enabled/deepsight.caddy` on `lightsail2` (without touching `/etc/caddy/Caddyfile` so `voucha.incepture.dev` remains untouched).
