@@ -396,3 +396,18 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - **4 Templates × 5 Color Themes × 3 Aspect Ratios (`public/wrapped-poster.js`):**
     - Upgraded the Save Image modal with 4 selectable templates (**Bento**, **Ticket**, **Headline**, **Profile**), 5 live color swatches (**Obsidian**, **Cream**, **Emerald**, **Cobalt**, **Hot Pink**), and 3 aspect-ratio presets (**Story 9:16**, **Square 1:1**, **Wide 4:3**) with instant preview, PNG download, and Copy-to-Clipboard.
 - **Verification:** Extended `tests/review-fixes.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`34/34` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js`, `public/wrapped-video.js`, and `public/wrapped-poster.js`.
+
+### 2026-12-10 — Session 45: 2026 Wrapped v3 Polish — Restored 10.5s Investing Journey (Frame 6), Dark Mode Finale, Unobstructed Controls & PNG Clipboard Share to X
+- **Code Shipped (`deepsight-wrapped-v3-polish.bundle.zip` -> branch `feat/wrapped-v3-polish-journey-and-dark-finale`):**
+  - **Restored Full Investing Journey as Frame 6 (`public/wrapped-video.js`):**
+    - Restored the complete original 10.5s investing journey (`drawSlide5InvestingJourney`, `CURVE_END_MS = 8200ms`) as **Slide 6 of 8** (`29.3s` total unhurried runtime) — alternating green/red PnL curve, floating live tip pill, rising pop-up stock buy callouts fading out, wallet header + `Holdings`, bottom live ticking PnL + 3-column metrics reveal, and signature DeepSight orange footer bar.
+  - **Dark Mode Top-5 Finale & Sharp Headline (`public/wrapped-video.js`):**
+    - Switched Slide 8 (Top Tokenized Equities) from Warm Cream to sleek **Obsidian Dark Mode (`#09090B`)** with an elevated `#151820` `#1` hero card accented in Electric Lime (`#C8F53B`) and crisp white `#2–#5` rows.
+    - Replaced `"These five spoke back."` with **`"Your top 5 convictions."`**
+  - **Unobstructed Slide Controls & Centered Modal Icons (`public/app.js`, `public/styles.css`, `public/wrapped-poster.js`):**
+    - Moved `Prev` / `Next` slide navigation out of the 9:16 video canvas into a dedicated pill stepper bar (`← Prev · Slide X / 8 · Next →`) below the progress track so nothing covers canvas typography.
+    - Replaced the off-center unicode `×` close glyph in the Save Image modal with a geometrically centered inline SVG `×`, and fixed mid-word clipping on `TOP ISSUER` / `LEVEL` in the Ticket template via `fitTextFont()`.
+  - **Clean X Share Copy & Auto-Copied PNG (`public/app.js`):**
+    - Removed `#Solana #DeepSight` hashtags and updated attribution to `Data by CoinGecko API, curated by DeepSight.`
+    - Upgraded `Share to X` to render and auto-copy the Square Bento PNG to the clipboard (`navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])`) as the X composer opens so pasting the card into X is a single `Ctrl+V` / `Cmd+V`.
+- **Verification:** Updated `tests/review-fixes.test.ts`; `node --check` passed on `public/app.js`, `public/wrapped-video.js`, `public/wrapped-poster.js`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`34/34` tests across 7 suites, 0 errors).
