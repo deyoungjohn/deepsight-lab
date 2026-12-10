@@ -366,3 +366,16 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
     - Optimized `public/deepsight.svg` from `1.8MB` down to `12KB` (`11,771` bytes, 99.3% reduction) using the transparent owl-eyes artwork from `public/favicon.svg`.
     - Note: Kept `tests/stealth-guard.test.ts` active until Dec 14 pre-submission unmask per schedule.
 - **Verification:** Added `tests/review-fixes.test.ts` (4 new regression tests); `npm run clean && npm run build && npm run typecheck && npm test` passed (`32/32` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/theme.js`.
+
+### 2026-12-10 — Session 43: 2026 Wrapped Bento PNG Studio, Button Grid, Share-to-X Fix & Heatmap Sparklines
+- **Code Shipped (`deepsight-wrapped-bento-and-sparklines.bundle.zip` -> branch `feat/wrapped-bento-png-and-heatmap-sparkline-fix`):**
+  - **2026 Wrapped Bento PNG Studio (`public/wrapped-poster.js`, `public/app.js`, `public/styles.css`):**
+    - Replaced the cramped 9:16 video screenshot PNG with a git-wrapped-inspired **Save Image modal** offering live preview and 3 high-res presets: **Story (`9:16 · 1080×1920`)**, **Square (`1:1 · 1080×1080`, default)**, and **Wide (`4:3 · 1440×1080`)**, plus Download and Copy-to-Clipboard actions.
+    - Renders a floating obsidian bento card with vibrant offset accent shadow over giant outlined `"2026"` numerals: DeepSight owl badge + `"My 2026"` + wallet/tier pill, 2 large color-blocked tiles (`2026 Stock PnL` + ROI + mini bars, `Equity Trades` + win-rate dots), 3 compact tiles (`Top Ticker`, `First Buy`, `Holdings`), stacked multi-color `Equity Mix` bar + legend, `Trader Level` archetype strip, activity dot matrix + glowing PnL curve, and `Data by CoinGecko API` attribution.
+  - **Wrapped Controls Grid & Share-to-X Fix (`public/app.js`, `public/styles.css`):**
+    - Replaced flex wrap with a universal 2-row CSS Grid (`.wrapped-controls-top` 3 equal columns `1/3` each for `Replay`, `Sound`, `PNG` with a real inline SVG download icon; `.wrapped-controls-bottom` 2 equal columns `1/2` each for `Download Video` and `Share to X`) across all screen sizes.
+    - Fixed `Share to X` throwing `Permission denied` from `navigator.share({ files })` on desktop by opening the X composer (`https://x.com/intent/tweet?text=...`) synchronously on click and saving the recorded video cleanly to Downloads.
+  - **Heatmap Sparklines & Cache Poisoning Fix (`src/stockService.ts`, `public/app.js`):**
+    - Stopped `listRwaStocks()` from caching the 10-stock curated fallback inside `rwaListCache` on transient CoinGecko errors.
+    - Added deterministic 14-point `sparkline7d` series to `getCuratedMarkets()` so local preview mode also renders sparkline graphs inside every heatmap tile, and hid `Top 21–50` / `Top 51+` tier buttons when fewer than 21/51 stocks are loaded (fixing `"Top 51–51"`).
+- **Verification:** Extended `tests/review-fixes.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`33/33` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/wrapped-poster.js`.
