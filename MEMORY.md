@@ -411,3 +411,18 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
     - Removed `#Solana #DeepSight` hashtags and updated attribution to `Data by CoinGecko API, curated by DeepSight.`
     - Upgraded `Share to X` to render and auto-copy the Square Bento PNG to the clipboard (`navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])`) as the X composer opens so pasting the card into X is a single `Ctrl+V` / `Cmd+V`.
 - **Verification:** Updated `tests/review-fixes.test.ts`; `node --check` passed on `public/app.js`, `public/wrapped-video.js`, `public/wrapped-poster.js`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`34/34` tests across 7 suites, 0 errors).
+
+### 2026-12-10 — Session 46: Wallet Audit Horizontal Tabs, Chevron-Folded Paginated Holdings, Input Overlay Fix, Wrapped Prev/Next Frame Targeting & Square Green/Red Poster Graph
+- **Code Shipped (`deepsight-wallet-audit-tabs-and-wrapped-polish.bundle.zip` -> branch `feat/wallet-audit-tabs-chevron-pagination-and-wrapped-polish`):**
+  - **Wallet Audit Horizontal Tabs (`public/app.js`, `public/styles.css`):**
+    - Added Liquid Glass horizontal tabs (`#wallet-audit-tabs`) below the KPI cards organizing the page into **Issuer Concentration** (Concentration bar + Portfolio Risk Scorecard + Cross-Issuer Rotation Advisor), **Audited Equity Holdings**, and **Session DNA** (24/7 Session DNA + Recent Stock Swaps) while preserving the active tab across progressive stage loads.
+  - **Chevron-Folded & Paginated Audited Equity Holdings (`public/app.js`, `public/styles.css`):**
+    - Upgraded `renderExpandableTableHtml` with `alwaysExpandable` + `foldAlways` support so the expandable chevron works on both desktop and mobile.
+    - Renamed `Spread / Drift` to **`Drift`**, folded **`Drift`**, **`Exit Impact`**, and **`Status`** cleanly into the row chevron, and added **BEUI Pagination** (`10` rows/page via `wallet-holdings-pager`) per repo rules.
+  - **Fixed Dark Box Covering Input After Scan (`public/styles.css`):**
+    - Removed `backdrop-filter` / `position: absolute` from closed `.lg-search-host` inputs (applying them only when `.is-open` or `.is-apart`), added `isolation: isolate` on `.lg-search-wrap`, and styled `:-webkit-autofill` so Chromium never paints a stale opaque box over the search input during progressive DOM updates.
+  - **Wrapped Prev/Next Frame Targeting (`public/wrapped-video.js`):**
+    - Updated `prevSlide()` to jump to the **last frame** of the previous slide (`duration - 40ms`) and pause so the completed reveal is immediately visible; `nextSlide()` jumps to the **first frame** (`+40ms`) of the next slide and resumes playback.
+  - **Shareable PNG Square Grid & Green/Red Gradient PnL Line (`public/wrapped-poster.js`):**
+    - Updated `drawActivityMatrix` to compute exact 1:1 square blocks (`cellSize × cellSize`) centered vertically, and colored the overlaid PnL curve segment-by-segment in **green (`#22C55E`)** for positive slopes and **red (`#EF4444`)** for negative slopes with a subtle dark backing stroke for readability across all 5 themes.
+- **Verification:** Extended `tests/review-fixes.test.ts`; `node --check` passed on `public/app.js`, `public/wrapped-video.js`, `public/wrapped-poster.js`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`35/35` tests across 7 suites, 0 errors).
