@@ -336,3 +336,15 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   - **INFO-1 (Loopback Default & Deploy Prune):** Defaulted `HOST` to `127.0.0.1` in `src/server.ts` and added `npm prune --omit=dev` after `npm test` in `deploy/lightsail/deploy.sh`.
 - **Verification:** Added `tests/security.test.ts` (9 new tests); `npm run clean && npm run build && npm run typecheck && npm test` passed (`27/27` tests across 6 suites, 0 errors); `node --check` passed on all modified `public/*.js`.
 - **Production Note:** After running `lightsail-ops.sh --update`, mirror the updated `deploy/lightsail/Caddyfile` security headers into `/etc/caddy/sites-enabled/deepsight.caddy` on `lightsail2` (without touching `/etc/caddy/Caddyfile` so `voucha.incepture.dev` remains untouched).
+
+### 2026-12-10 — Session 41: Wallet Audit v2 & Progressive 3-Stage Loading
+- **Code Shipped (`deepsight-wallet-audit-v2.bundle.zip` -> branch `feat/wallet-audit-v2-progressive`):**
+  - **Progressive 3-Stage API Pipeline (`src/server.ts`, `src/stockService.ts`, `src/stockTypes.ts`):**
+    - `GET /api/stocks/wallet/:addr/audit/core` (Stage 1): Resolves `.sol`/`.sns`, fetches balances + `getWalletPnlDetailed()` + all ~100 CoinGecko RWAs (`listRwaStocks()`), returning per-position cost basis (`Avg Entry → Live`), Equity-Only PnL (realized + unrealized), Issuer Concentration, and `detectedTickers`.
+    - `GET /api/stocks/wallet/:addr/audit/risk?tickers=...` (Stage 2): Evaluates only the wallet's held tickers (capped at 15) to compute Exit Liquidity Stress-Test (`poolDepthSharePct` + constant-product `estimatedExitImpactBps`), Cross-Issuer Rotation & Duplicate-Exposure Advisor, and the 4-pillar **Portfolio Risk Scorecard (Grade A–F, HHI, custodial/slippage/LP flags)**.
+    - `GET /api/stocks/wallet/:addr/audit/activity` (Stage 3): Fetches `getWalletTrades()`, filters tokenized equity swaps, classifies them through `classifyTradingSession()` for **24/7 Trading Session DNA** (U.S. RTH, After-Hours, Asia Overnight, Europe Pre-Market, Weekend), Preferred Solana DEXs, and paginated **Recent Stock Swaps** with Solscan links.
+  - **Gradual Streaming UI & Share Card (`public/app.js`, `public/share-card.js`, `public/styles.css`):**
+    - Page populates incrementally as each stage lands (Stage 1 → Stage 2 → Stage 3) with a live 3-pill progress strip, inline section shimmers, `activeAuditRunId` race cancellation, full `escapeHtml()` XSS protection, Openrail expandable chevron tables on mobile, and zero-refetch `appState.walletAuditCache` restore on tab switch.
+    - Added `downloadWalletAuditShareCardPng()` (`1200×630` X/Twitter-ready PNG Share Card with Grade badge, Equity PnL, HHI, and top holdings).
+  - **Caddyfile Alignment (`deploy/lightsail/Caddyfile`):** Synced mutually exclusive `@not_embed` / `@embed` CSP matchers matching live `lightsail2` production config.
+- **Verification:** Added `tests/wallet-audit-v2.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`28/28` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/share-card.js`.
