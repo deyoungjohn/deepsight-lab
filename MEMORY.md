@@ -379,3 +379,20 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
     - Stopped `listRwaStocks()` from caching the 10-stock curated fallback inside `rwaListCache` on transient CoinGecko errors.
     - Added deterministic 14-point `sparkline7d` series to `getCuratedMarkets()` so local preview mode also renders sparkline graphs inside every heatmap tile, and hid `Top 21–50` / `Top 51+` tier buttons when fewer than 21/51 stocks are loaded (fixing `"Top 51–51"`).
 - **Verification:** Extended `tests/review-fixes.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`33/33` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/wrapped-poster.js`.
+
+### 2026-12-10 — Session 44: 2026 Wrapped v3 — Kinetic 7-Slide Color Story & 4×5 Template Studio
+- **Code Shipped (`deepsight-wrapped-v3-kinetic-templates.bundle.zip` -> branch `feat/wrapped-v3-kinetic-story-and-templates`):**
+  - **Enriched Wrapped Backend Analytics (`src/stockTypes.ts`, `src/stockService.ts`):**
+    - Added `longestStreakDays`, `longestStreakRange`, `avgTradesPerDay`, `monthlyTradeCounts` (12 buckets), `peakMonthLabel`, `peakMonthTrades`, `peakDayOfWeek`, `peakDayTrades`, and `topFiveStocks` (`symbol`, `sharePct`, `valueUsd`) to `WalletWrapped2026` (both live and demo payloads).
+  - **7-Slide Kinetic Color-Blocked Video Story (`public/wrapped-video.js`, `public/app.js`, `public/styles.css`):**
+    - Upgraded the 9:16 (`720×1280`) Canvas Video Engine to a 7-slide color-blocked story (`18.5s`, top Instagram-style story progress bars, prev/next `←` / `→` slide steppers, looping `/wrapped-audio.mp3` soundtrack, auto first-play recording):
+      1. **Intro** (Emerald `#22C55E` + Cobalt corner): `"Hey, [wallet]. You traded a lot of stocks this year. Let's rewind it."`
+      2. **Longest Streak** (Cobalt `#2563EB` + Lime counter + Hot Pink corner): `"Consistency is key. You didn't miss a beat for [N] days straight."`
+      3. **Total Equity Trades** (Hot Pink `#FF3B9A` + diagonal watermark + Orange corner): `"Swapping, sizing, printing. That's [X] trades a day."`
+      4. **Most Active Month** (Orange `#F97316` + rising 12-month block towers `J..D`): `"Every trader has a moment. Yours was [Month]."`
+      5. **Peak Performance Day** (Lavender `#C4B5FD` + 7-day stacked outline list locking onto the peak day in solid black): `"We analyzed your patterns. One day stood out."`
+      6. **2026 Stock PnL** (Jet Black `#09090B` + sparkling 4-point stars + giant Lime PnL + glowing equity curve): `"They say reach for the stars... You didn't just reach. You printed."`
+      7. **Top 5 Tokenized Equities** (Warm Cream `#F5F3EE` + tilted black `#1` hero card + `#2–#5` shares): `"These five spoke back."`
+  - **4 Templates × 5 Color Themes × 3 Aspect Ratios (`public/wrapped-poster.js`):**
+    - Upgraded the Save Image modal with 4 selectable templates (**Bento**, **Ticket**, **Headline**, **Profile**), 5 live color swatches (**Obsidian**, **Cream**, **Emerald**, **Cobalt**, **Hot Pink**), and 3 aspect-ratio presets (**Story 9:16**, **Square 1:1**, **Wide 4:3**) with instant preview, PNG download, and Copy-to-Clipboard.
+- **Verification:** Extended `tests/review-fixes.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`34/34` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js`, `public/wrapped-video.js`, and `public/wrapped-poster.js`.
