@@ -348,3 +348,21 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
     - Added `downloadWalletAuditShareCardPng()` (`1200×630` X/Twitter-ready PNG Share Card with Grade badge, Equity PnL, HHI, and top holdings).
   - **Caddyfile Alignment (`deploy/lightsail/Caddyfile`):** Synced mutually exclusive `@not_embed` / `@embed` CSP matchers matching live `lightsail2` production config.
 - **Verification:** Added `tests/wallet-audit-v2.test.ts`; `npm run clean && npm run build && npm run typecheck && npm test` passed (`28/28` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/share-card.js`.
+
+### 2026-12-10 — Session 42: Engineer Review Data Integrity, UI Bug Fixes & Asset Optimization
+- **Code Shipped (`deepsight-review-fixes.bundle.zip` -> branch `fix/review-data-integrity-and-ui-bugs`, commit `c244567`):**
+  - **Backend Data Integrity (`src/stockScoring.ts`, `src/stockService.ts`, `src/server.ts`):**
+    - Aggregated live Solana DEX pool `volume24hUsd` into `wrapper.volume24hUsd` inside `evaluateStock()` (fixes `$0` 24h volume on NVDA/TSLA wrappers).
+    - Fixed `findLastRegularClosePrice(priceSeries, nowMs)` using `getEtDateKey()` so active `US_RTH` skips same-day ET ticks and anchors against the previous 16:00 ET regular-session close, and replaced the self-comparing `canonicalRwaPriceUsd` fallback with a 24h-derived reference or `null` (fixes fake `0 bps` off-hours drift).
+    - Tightened `isExcludedInfraWallet()`: lowered `MAX_PLAUSIBLE_TRADER_PNL_USD` from `$250M` -> `$25M`, added `MAX_PLAUSIBLE_TRADER_TOKENS = 500`, `MAX_PLAUSIBLE_TRADER_TRADES = 5_000`, and `BOT_LABEL_RE` regex to filter bot/MEV market makers (e.g., `AgmL…zN51` with `$150M` PnL / `1.29M` trades).
+    - Removed silent `CURATED_QUOTED_POOLS` (`…1111`) fake fallback in `getRwaStockQuotedPools()` when live client is configured; Parity Radar now renders an honest empty/retry state when live pools return empty.
+    - Bumped `evalCache` TTL to `5m` and added background `warmTopTickersCache(["NVDA", "TSLA", "SPY", "QQQ", "AAPL", "MSTR", "COIN", "SPCX"])` on boot (1.5s) and every `4.5m` (`.unref()` timers) to eliminate 7–10s cold first loads.
+  - **UI Bugs, Honest Copy & 1.8MB SVG Logo (`public/app.js`, `public/styles.css`, `public/deepsight.svg`):**
+    - Fixed **Heatmap Share PNG crash** by hoisting `getWeight` and `getTierSlice` into `renderHeatmapPage()` scope.
+    - Fixed **Light/Dark toggle label** not updating on click by passing `toggleThemeRectangle()`'s next theme to `syncThemeButtonsInPlace(nextTheme)` and subscribing to `deepsight:theme-change`.
+    - Fixed **Wallet Audit -> 2026 Wrapped link** to always target `core.resolvedDomain || core.walletAddress || wallet` and prioritized explicit `?wallet=` in `renderWrapped2026Page()`.
+    - Fixed **`/embed-widget` navbar overlap at 1280px** (`.public-shell` wrapper + `flex-shrink: 0; white-space: nowrap` on brand/actions + fluid `.public-links` gap) and **Session X-Ray / Parity Radar card overflows** (`overflow-x: clip` on `.page-header-card`/`.section-card`, `min-width: 0; max-width: 100%` on header flex children, `display: block; overflow-x: auto` on `.data-table-wrap`).
+    - Renamed `"Basis Heatmap"` -> `"Equities Heatmap"`, used dynamic `allEquities.length` everywhere (no 98 vs 100 mismatch), hydrated landing page (`/`) preview card with live `/api/stocks/heatmap` telemetry instead of hardcoded `100 bps` / `+195 bps`, and sharpened pitch for arb traders, wallet holders, and market writers.
+    - Optimized `public/deepsight.svg` from `1.8MB` down to `12KB` (`11,771` bytes, 99.3% reduction) using the transparent owl-eyes artwork from `public/favicon.svg`.
+    - Note: Kept `tests/stealth-guard.test.ts` active until Dec 14 pre-submission unmask per schedule.
+- **Verification:** Added `tests/review-fixes.test.ts` (4 new regression tests); `npm run clean && npm run build && npm run typecheck && npm test` passed (`32/32` tests across 7 suites, 0 errors); `node --check` passed on `public/app.js` and `public/theme.js`.
