@@ -508,3 +508,12 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
   2. **All-Names Real-Token Audit Test (`tests/rwa-venues-resolution.test.ts`):** Added bridged/chain `coin_id` unit tests + upgraded `LIVE_VENUES_AUDIT=1` to collect and print every base/target symbol across all curated equities and fail on any raw contract or non-token chain/venue name.
   3. **Clean Embed Footer (`public/app.js`):** Removed `60s (HH:MM:SS) ·` from `/embed/stock/:ticker` footer — now displays only the TradingView-style static `Live` pill + `Data by CoinGecko API`.
 - **Verification:** `node --check public/app.js && npm run clean && npm run build && npm run typecheck && npm test` → **47 pass / 0 fail**.
+
+### Session 55 (Dec 11, 2026) — Full-Canvas BEUI Churning Square-Block Loader & `COIN` Live Audit Fix
+- **Branch (`deepsight`):** `feat/s55-churning-canvas-loader-ref-close-audit-and-coin-fix` (off `f9a24fa`)
+- **Branch (`deepsight-lab`):** `docs/lab-sync-s55-churning-loader-and-ref-close` (off `87624d8`)
+- **Changes:**
+  1. **BEUI Churning Full-Canvas Loader (`public/skeletons.js`, `public/styles.css`):** Replaced the old floating bubble orbit + text pill in `renderStockDetailSkeleton` with `.ds-churn-canvas` / `.ds-churn-grid` — a full-canvas responsive grid of small square blocks (`22px` cells, `border-radius: 3px`) animated using BEUI's exact Churning motion (`1.55s ease-in-out infinite`, `scale(0.72) -> scale(1) -> scale(0.72)`, `opacity: 0.14 -> 0.62 -> 0.14`, organic staggered delays, `prefers-reduced-motion` opacity-only fallback) with zero text and zero timer. Also removed the stale `←` arrow from the skeleton breadcrumb.
+  2. **Fixed `COIN` False Positive in `LIVE_VENUES_AUDIT=1` (`tests/rwa-venues-resolution.test.ts`):** Live CoinGecko audit passed 100% on raw contracts and `ROBINHOOD` (zero leaks across all 22 curated wrappers!), only tripping because real stock ticker `COIN` matched `"coin"` in `NON_TOKEN_CHAIN_OR_VENUE_SLUGS`. Updated the live audit check to exempt `row.base` when it matches the stock's own canonical `eq.symbol`.
+  3. **Off-Hours Drift Verification:** Confirmed `Off-Hours Drift` (e.g. `-523 bps` for `NVDA`, `Median $125.74` vs `Ref Close $132.68`) is real live math computed from CoinGecko's 7-day `/rwas/:id/market_chart` via `findLastRegularClosePrice`.
+- **Verification:** `node --check public/skeletons.js public/app.js && npm run clean && npm run build && npm run typecheck && npm test` → **48 pass / 0 fail**.
