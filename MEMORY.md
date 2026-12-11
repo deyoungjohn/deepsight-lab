@@ -480,3 +480,9 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
      - Raised `.drawer-root` `z-index` from `60` to `90` (above the sticky mobile navbar) with `backdrop-filter: blur(2px)`, and omitted the duplicate theme row inside the mobile sidebar drawer.
      - Stacked `.hero-stats` into 1 column below `640px`, improved `.data-table-wrap` horizontal scrollbar visibility and mobile `<code>` wrapping, and gave the Parity Monitor filter input its own pill class `.parity-search-input` (full-width below `640px`).
 - **Sync Note:** Always keep `--accent-ink: #111318`, `.skip-link`, `aria-current="page"`, `role="tab"`/`aria-selected`, `open-public-menu`, `.parity-search-input`, and `liquid-glass.js` hidden overflow controls intact in future UI edits (`tests/review-fixes.test.ts` enforces all of them).
+
+### Session 53 (Dec 11, 2026) — TradingView-Style Static Live Pill on Embed Frame Only
+- **Branch (`deepsight`):** `feat/s53-embed-tradingview-live-pill` (off `32c6472`)
+- **Branch (`deepsight-lab`):** `docs/lab-sync-s53-embed-tradingview-live-pill` (off `262ed00` — note: Session 52 sync `6d7b197` should be applied first or merged alongside)
+- **Change:** Replaced the 3-dot loader in `/embed/stock/:ticker` footer with a TradingView-style rounded status pill (`.embed-tv-live-pill` + static `.embed-tv-live-dot`) using the exact sampled TradingView teal-green colors (`#42bda8` dot and text, `#d3eeea` light pill fill, `rgba(66, 189, 168, 0.16)` dark pill fill), `animation: none` (zero beaming/pulsing), labeled `Live`. Locked by automated test in `tests/review-fixes.test.ts` ensuring it appears strictly inside the embed frame only.
+- **Verification:** `node --check public/app.js && npm run clean && npm run build && npm run typecheck && npm test` → **45 pass / 0 fail**.
