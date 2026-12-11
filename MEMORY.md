@@ -480,3 +480,17 @@ Permanent operational memory for all agents working on **Deepsight**. Always rea
      - Raised `.drawer-root` `z-index` from `60` to `90` (above the sticky mobile navbar) with `backdrop-filter: blur(2px)`, and omitted the duplicate theme row inside the mobile sidebar drawer.
      - Stacked `.hero-stats` into 1 column below `640px`, improved `.data-table-wrap` horizontal scrollbar visibility and mobile `<code>` wrapping, and gave the Parity Monitor filter input its own pill class `.parity-search-input` (full-width below `640px`).
 - **Sync Note:** Always keep `--accent-ink: #111318`, `.skip-link`, `aria-current="page"`, `role="tab"`/`aria-selected`, `open-public-menu`, `.parity-search-input`, and `liquid-glass.js` hidden overflow controls intact in future UI edits (`tests/review-fixes.test.ts` enforces all of them).
+
+### Session 52 (Dec 11, 2026) — External Agent Unslop Craft Pass & Modern Web Guidance (`8dca109` PR #47 + `32c6472` PR #48)
+- **Commits (`deepsight` `main`):**
+  - `8dca109` / `eeee347` (PR #47) — `polish(unslop): remove amber glows, UI emojis, uppercase labels, heavy weights, and bouncy hover motion` (`public/app.js`, `public/styles.css`, `tests/review-fixes.test.ts`; +100/-85).
+  - `32c6472` (PR #48) — `feat(web): modernize dark mode meta, native dialog, details accordion, interpolate-size, toSorted, and replaceChildren (#48)` (`public/app.js`, `public/index.html`, `public/liquid-glass.js`, `public/solana-wallet-adapter.js`, `public/styles.css`, `public/theme-init.js`, `public/theme.js`, `tests/review-fixes.test.ts`; +206/-124).
+- **Unslop Craft Invariants to Preserve (PR #47):**
+  - **Zero colored glows:** No amber `box-shadow` glows (`rgba(245, 146, 51, ...)`) anywhere in `public/styles.css`.
+  - **Typography & casing:** No `text-transform: uppercase;` in CSS, no heavy `800`/`900` font weights (capped at `600`), sentence-case chip/section labels (no `LIVE PUBLISHER DEMO`), and calm interface confirmations without exclamation marks (no `Copied!`).
+  - **Icons & motion:** Replaced all UI emojis (`🔊`, `🔇`, `⚠`) with unified inline SVG icons (`ICONS.volumeOn`, `ICONS.volumeOff`, `ICONS.alert`), replaced bouncy overshoot spring `cubic-bezier(0.34, 1.38, 0.64, 1)` with calm `ease-out`, and standardized nested radii (`--card-radius: 16px`, `--control-radius: 10px`).
+- **Modern Web Guidance Invariants to Preserve (PR #48):**
+  - **Dark/Light Mode Platform Integration:** `<meta name="color-scheme" content="light dark" />` in `public/index.html`, pre-paint synchronization in `public/theme-init.js` (respecting `prefers-color-scheme`), and `syncColorSchemeMeta` + cross-tab `window.addEventListener("storage", ...)` sync in `public/theme.js`.
+  - **Native `<dialog>` & `<details>`:** Wallet selector in `public/solana-wallet-adapter.js` uses native modal `<dialog closedby="any">` via `dialog.showModal()` with `"closedBy" in HTMLDialogElement.prototype` Safari fallback and `dialog:modal { overscroll-behavior: contain; }`. FAQ accordion in `public/app.js` uses native `<details class="bouncy-row-card">` + `<summary class="bouncy-trigger">` animated via `interpolate-size: allow-keywords;` and `.bouncy-row-card::details-content`.
+  - **Modern JS/DOM Primitives:** Non-mutating `.toSorted(...)` instead of `[...arr].sort(...)` in `public/app.js`, and `.replaceChildren()` instead of `.innerHTML = ""` in `public/app.js` and `public/liquid-glass.js`.
+- **Sync Note:** All PR #47 and PR #48 invariants are locked by automated tests in `tests/review-fixes.test.ts` — keep them intact in all future sessions.
